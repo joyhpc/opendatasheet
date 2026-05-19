@@ -8,57 +8,94 @@
     "input_voltage": {
       "min": 4.5,
       "max": 60,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "Operating input voltage"
     },
     "output_current": {
       "min": 0.54,
       "typ": 0.6,
       "max": 0.66,
-      "unit": "A"
+      "unit": "A",
+      "parameter": "Over Load current limit"
     },
     "quiescent_current": {
       "typ": 1.38,
       "max": 1.7,
-      "unit": "mA"
-    },
-    "shutdown_current": {
-      "min": -10,
-      "unit": "µA"
+      "unit": "mA",
+      "parameter": "Supply current"
     },
     "uvlo_threshold": {
       "min": 1.176,
       "typ": 1.2,
       "max": 1.224,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "UVLO threshold voltage, rising"
     },
     "thermal_shutdown": {
       "typ": 165,
-      "unit": "°C"
-    },
-    "input_voltage_abs_max": {
-      "max": 67,
-      "unit": "V"
+      "unit": "°C",
+      "parameter": "Thermal shutdown (TSD) threshold, rising"
     }
   },
   "operating_conditions": {
+    "temp_min": -40,
+    "temp_max": 150,
+    "tj_max": 150,
+    "vin_min": 4.5,
+    "vin_max": 60,
+    "iout_max": 0.66,
     "vin_range": [
       4.5,
       60
     ],
-    "iout_max": 0.66,
     "temp_range": [
       -40,
       150
     ],
-    "temp_unit": "C",
-    "tj_max": 150
+    "temp_unit": "C"
   },
+  "pin_count": 25,
   "packages": [
     "HTSSOP-20",
     "VQFN-24"
   ],
-  "pin_count": 25,
   "thermal": {},
+  "thermal_summary": {},
+  "register_summary": {},
   "features": [],
+  "capability_summary": {},
+  "comparable_specs": {
+    "pin_count": 25,
+    "package_count": 2,
+    "vin_operating_min_v": 4.5,
+    "vin_operating_max_v": 60,
+    "iout_max_a": 0.66,
+    "iq_typ_ua": 1380,
+    "temp_min_c": -40,
+    "temp_max_c": 150,
+    "tj_max_c": 150
+  },
+  "has_timing_data": false,
+  "has_power_sequence": false,
+  "source_contract": {
+    "source": "data/sch_review_export",
+    "source_file": "TPS1663.json",
+    "source_schema": "device-knowledge/2.0",
+    "source_type": "normal_ic",
+    "public_export_first": true
+  },
+  "selection_boundary": {
+    "scope": "facts_only_selection_view",
+    "consumer_role": "external_selection_or_comparison_tool",
+    "non_goals": [
+      "ranking",
+      "recommendation",
+      "pricing",
+      "inventory",
+      "lifecycle_policy",
+      "project_specific_weighting"
+    ]
+  },
+  "extraction_date": "2026-05-19",
   "source_file": "TPS1663.json"
 }

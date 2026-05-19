@@ -8,52 +8,58 @@
     "input_voltage": {
       "min": 2.3,
       "max": 5.5,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "Input Voltage Range"
     },
     "output_voltage": {
       "min": 1.2,
       "max": 3.4,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "Output Voltage Range"
     },
     "output_current": {
       "max": 600,
-      "unit": "mA"
+      "unit": "mA",
+      "parameter": "Maximum Load Current"
     },
     "quiescent_current": {
       "typ": 4,
-      "unit": "mA"
+      "unit": "mA",
+      "parameter": "Quiescent Current"
     },
     "dropout_voltage": {
       "typ": 120,
-      "unit": "mV"
+      "unit": "mV",
+      "parameter": "Dropout Voltage"
     },
     "input_voltage_abs_max": {
+      "min": -0.3,
       "max": 7.0,
       "unit": "V"
     }
   },
   "operating_conditions": {
+    "temp_min": -40,
+    "temp_max": 125,
+    "tj_max": 150,
+    "vin_min": 2.3,
+    "vin_max": 5.5,
+    "iout_max": 600,
     "vin_range": [
       2.3,
       5.5
     ],
-    "vout_range": [
-      1.2,
-      3.4
-    ],
-    "iout_max": 600,
     "temp_range": [
       -40,
       125
     ],
-    "temp_unit": "C",
-    "tj_max": 150
+    "temp_unit": "C"
   },
+  "pin_count": 9,
   "packages": [
     "8-Lead LFCSP",
     "8-Lead SOIC"
   ],
-  "pin_count": 9,
   "thermal": {
     "theta_ja": {
       "typ": 36.7,
@@ -80,6 +86,70 @@
       "unit": "°C/W"
     }
   },
+  "thermal_summary": {
+    "theta_ja": {
+      "typ": 36.7,
+      "unit": "°C/W"
+    },
+    "theta_jc": {
+      "typ": 23.5,
+      "unit": "°C/W"
+    },
+    "psi_jb": {
+      "typ": 13.3,
+      "unit": "°C/W"
+    },
+    "theta_ja_4_layer_PCB": {
+      "typ": 36.9,
+      "unit": "°C/W"
+    },
+    "theta_jc_Thermal_Resistance_Junction_to": {
+      "typ": 27.1,
+      "unit": "°C/W"
+    },
+    "psi_jb_Thermal_Characterization_Param": {
+      "typ": 18.6,
+      "unit": "°C/W"
+    }
+  },
+  "register_summary": {},
   "features": [],
+  "capability_summary": {},
+  "comparable_specs": {
+    "pin_count": 9,
+    "package_count": 2,
+    "vin_operating_min_v": 2.3,
+    "vin_operating_max_v": 5.5,
+    "vin_abs_max_v": 7.0,
+    "iout_max_a": 0.6,
+    "iq_typ_ua": 4000,
+    "dropout_voltage_mv": 120,
+    "temp_min_c": -40,
+    "temp_max_c": 125,
+    "tj_max_c": 150,
+    "theta_ja_c_per_w": 36.7
+  },
+  "has_timing_data": false,
+  "has_power_sequence": false,
+  "source_contract": {
+    "source": "data/sch_review_export",
+    "source_file": "ADM7155.json",
+    "source_schema": "device-knowledge/2.0",
+    "source_type": "normal_ic",
+    "public_export_first": true
+  },
+  "selection_boundary": {
+    "scope": "facts_only_selection_view",
+    "consumer_role": "external_selection_or_comparison_tool",
+    "non_goals": [
+      "ranking",
+      "recommendation",
+      "pricing",
+      "inventory",
+      "lifecycle_policy",
+      "project_specific_weighting"
+    ]
+  },
+  "extraction_date": "2026-05-19",
   "source_file": "ADM7155.json"
 }

@@ -5,22 +5,25 @@
   "category": "Logic",
   "description": "TinyLogic HS 2-Input AND Gate",
   "key_specs": {
-    "enable_threshold": {
-      "min": 1.5,
-      "unit": "V"
-    },
     "input_voltage_abs_max": {
+      "min": -0.5,
       "max": 6.5,
       "unit": "V"
+    },
+    "output_current": {
+      "min": -12.5,
+      "max": 12.5,
+      "unit": "mA"
     }
   },
   "operating_conditions": {
-    "tj_max": 150
+    "tj_max": 150,
+    "iout_max": 12.5
   },
+  "pin_count": 5,
   "packages": [
     "SC-88A"
   ],
-  "pin_count": 5,
   "thermal": {
     "power_dissipation": {
       "max": 390,
@@ -35,6 +38,51 @@
       "unit": "mW"
     }
   },
+  "thermal_summary": {
+    "power_dissipation": {
+      "max": 390,
+      "unit": "mW"
+    },
+    "power_dissipation_SC_88A": {
+      "max": 332,
+      "unit": "mW"
+    },
+    "power_dissipation_MicroPak_6": {
+      "max": 812,
+      "unit": "mW"
+    }
+  },
+  "register_summary": {},
   "features": [],
+  "capability_summary": {},
+  "comparable_specs": {
+    "pin_count": 5,
+    "package_count": 1,
+    "vin_abs_max_v": 6.5,
+    "iout_max_a": 0.0125,
+    "tj_max_c": 150
+  },
+  "has_timing_data": false,
+  "has_power_sequence": false,
+  "source_contract": {
+    "source": "data/sch_review_export",
+    "source_file": "NC7S08.json",
+    "source_schema": "device-knowledge/2.0",
+    "source_type": "normal_ic",
+    "public_export_first": true
+  },
+  "selection_boundary": {
+    "scope": "facts_only_selection_view",
+    "consumer_role": "external_selection_or_comparison_tool",
+    "non_goals": [
+      "ranking",
+      "recommendation",
+      "pricing",
+      "inventory",
+      "lifecycle_policy",
+      "project_specific_weighting"
+    ]
+  },
+  "extraction_date": "2026-05-19",
   "source_file": "NC7S08.json"
 }

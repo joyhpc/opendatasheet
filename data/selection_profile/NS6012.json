@@ -3,42 +3,95 @@
   "mpn": "NS6012",
   "manufacturer": "Norel Systems",
   "category": "Automotive Video SerDes",
-  "description": "Automotive HSMT serializer for camera-side MIPI CSI-2 to HSMT conversion.",
-  "key_specs": {
-    "forward_link_rate": {
-      "max": 6.4,
-      "unit": "Gbps"
-    },
-    "backward_link_rate": {
-      "max": 100,
-      "unit": "Mbps"
-    },
-    "max_coax_length": {
-      "max": 16,
-      "unit": "m"
-    },
-    "max_stp_length": {
-      "max": 10,
-      "unit": "m"
-    }
-  },
-  "operating_conditions": {
-    "temp_range_c": [
-      -40,
-      105
-    ]
-  },
-  "packages": [
-    "QFN-32"
-  ],
-  "pin_count": 32,
+  "description": "Automotive HSMT serializer",
+  "key_specs": {},
+  "operating_conditions": {},
+  "pin_count": 0,
+  "packages": [],
   "thermal": {},
+  "thermal_summary": {},
+  "register_summary": {},
   "features": [
+    "capability:mipi_phy",
+    "capability:serial_video_bridge",
+    "capability_class:mipi_phy",
+    "capability_class:serial_video_bridge",
+    "control:gpio",
+    "control:i2c",
+    "control:spi",
+    "control:uart",
     "function:automotive_video_serdes",
+    "function:mipi_phy",
+    "link_family:hsmt",
+    "mipi_direction:rx",
+    "phy:d-phy",
+    "review_required:mipi_phy",
+    "review_required:serial_video_bridge",
     "role:serializer",
     "system_path:camera_module_to_domain_controller",
-    "link_family:hsmt",
-    "video_input:mipi_csi-2",
-    "phy:d-phy"
-  ]
+    "transport:csi-2",
+    "video_input:mipi_csi-2"
+  ],
+  "capability_summary": {
+    "blocks": [
+      "mipi_phy",
+      "serial_video_bridge"
+    ],
+    "review_required": [
+      "mipi_phy",
+      "serial_video_bridge"
+    ],
+    "serial_video_bridge": {
+      "device_role": "serializer",
+      "application_domain": "automotive_camera",
+      "system_path": "camera_module_to_domain_controller",
+      "link_families": [
+        "HSMT"
+      ],
+      "link_direction": "video_in_to_serial_out",
+      "serial_link_count": 1,
+      "video_input_protocol": "MIPI CSI-2",
+      "video_input_port_count": 1,
+      "phy_types": [
+        "D-PHY"
+      ]
+    },
+    "mipi_phy": {
+      "phy_types": [
+        "D-PHY"
+      ],
+      "directions": [
+        "RX"
+      ],
+      "transport": "CSI-2"
+    }
+  },
+  "comparable_specs": {
+    "package_count": 0,
+    "serial_video_link_count": 1,
+    "video_input_port_count": 1
+  },
+  "has_timing_data": false,
+  "has_power_sequence": false,
+  "source_contract": {
+    "source": "data/sch_review_export",
+    "source_file": "NS6012.json",
+    "source_schema": "device-knowledge/2.0",
+    "source_type": "normal_ic",
+    "public_export_first": true
+  },
+  "selection_boundary": {
+    "scope": "facts_only_selection_view",
+    "consumer_role": "external_selection_or_comparison_tool",
+    "non_goals": [
+      "ranking",
+      "recommendation",
+      "pricing",
+      "inventory",
+      "lifecycle_policy",
+      "project_specific_weighting"
+    ]
+  },
+  "extraction_date": "2026-05-19",
+  "source_file": "NS6012.json"
 }

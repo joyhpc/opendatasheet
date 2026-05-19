@@ -9,43 +9,45 @@
       "min": -4.8,
       "typ": -5,
       "max": -5.2,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "Output voltage"
     },
     "quiescent_current": {
       "max": 6,
-      "unit": "mA"
+      "unit": "mA",
+      "parameter": "Quiescent current"
     },
     "dropout_voltage": {
       "typ": 1.7,
-      "unit": "V"
-    },
-    "output_voltage_accuracy": {
-      "max": 150,
-      "unit": "mV"
+      "unit": "V",
+      "parameter": "Dropout voltage"
     },
     "input_voltage_abs_max": {
       "max": -30,
       "unit": "V"
+    },
+    "output_current": {
+      "max": 100,
+      "unit": "mA"
     }
   },
   "operating_conditions": {
-    "vout_range": [
-      -4.8,
-      -5.2
-    ],
+    "temp_min": 0,
+    "temp_max": 125,
+    "tj_max": 125,
+    "iout_max": 100,
     "temp_range": [
       0,
       125
     ],
-    "temp_unit": "C",
-    "tj_max": 125
+    "temp_unit": "C"
   },
+  "pin_count": 8,
   "packages": [
     "SO-8",
     "SOT-89",
     "TO-92"
   ],
-  "pin_count": 8,
   "thermal": {
     "theta_jc": {
       "max": 20,
@@ -71,6 +73,67 @@
       "unit": "mW"
     }
   },
+  "thermal_summary": {
+    "theta_jc": {
+      "max": 20,
+      "unit": "°C/W"
+    },
+    "theta_jc_SOT_89_package": {
+      "max": 15,
+      "unit": "°C/W"
+    },
+    "theta_ja": {
+      "max": 55,
+      "unit": "°C/W"
+    },
+    "theta_ja_TO_92_package": {
+      "max": 200,
+      "unit": "°C/W"
+    },
+    "theta_ja_SOT_89_package": {
+      "max": 115,
+      "unit": "°C/W"
+    },
+    "power_dissipation": {
+      "unit": "mW"
+    }
+  },
+  "register_summary": {},
   "features": [],
+  "capability_summary": {},
+  "comparable_specs": {
+    "pin_count": 8,
+    "package_count": 3,
+    "vin_abs_max_v": -30,
+    "iout_max_a": 0.1,
+    "iq_typ_ua": 6000,
+    "dropout_voltage_mv": 1700,
+    "temp_min_c": 0,
+    "temp_max_c": 125,
+    "tj_max_c": 125,
+    "theta_ja_c_per_w": 55
+  },
+  "has_timing_data": false,
+  "has_power_sequence": false,
+  "source_contract": {
+    "source": "data/sch_review_export",
+    "source_file": "L79L.json",
+    "source_schema": "device-knowledge/2.0",
+    "source_type": "normal_ic",
+    "public_export_first": true
+  },
+  "selection_boundary": {
+    "scope": "facts_only_selection_view",
+    "consumer_role": "external_selection_or_comparison_tool",
+    "non_goals": [
+      "ranking",
+      "recommendation",
+      "pricing",
+      "inventory",
+      "lifecycle_policy",
+      "project_specific_weighting"
+    ]
+  },
+  "extraction_date": "2026-05-19",
   "source_file": "L79L.json"
 }

@@ -8,17 +8,14 @@
     "input_voltage": {
       "min": 0.7,
       "max": 6.0,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "Operating Voltage"
     },
     "output_current": {
       "min": 0.09,
       "typ": 0.57,
-      "unit": "mA"
-    },
-    "soft_start_time": {
-      "typ": 0.5,
-      "max": 1.4,
-      "unit": "uA"
+      "unit": "mA",
+      "parameter": "Output Current (N-ch)"
     },
     "input_voltage_abs_max": {
       "max": 7.0,
@@ -26,23 +23,27 @@
     }
   },
   "operating_conditions": {
+    "temp_min": -40,
+    "temp_max": 85,
+    "vin_min": 0.7,
+    "vin_max": 6.0,
+    "iout_max": 0.57,
     "vin_range": [
       0.7,
       6.0
     ],
-    "iout_max": 0.57,
     "temp_range": [
       -40,
       85
     ],
     "temp_unit": "C"
   },
+  "pin_count": 5,
   "packages": [
     "SOT-25",
     "SSOT-24",
     "USP-3"
   ],
-  "pin_count": 5,
   "thermal": {
     "power_dissipation": {
       "max": 120,
@@ -69,6 +70,66 @@
       "unit": "mW"
     }
   },
+  "thermal_summary": {
+    "power_dissipation": {
+      "max": 120,
+      "unit": "mW"
+    },
+    "power_dissipation_40mm_x_40mm_Standard_board": {
+      "max": 1000,
+      "unit": "mW"
+    },
+    "power_dissipation_Power_Dissipation__SSOT_24": {
+      "max": 150,
+      "unit": "mW"
+    },
+    "power_dissipation_40mm_x_40mm_Standard_board_dup": {
+      "max": 500,
+      "unit": "mW"
+    },
+    "power_dissipation_Power_Dissipation__SOT_25": {
+      "max": 250,
+      "unit": "mW"
+    },
+    "power_dissipation_40mm_x_40mm_Standard_board_dup_dup": {
+      "max": 600,
+      "unit": "mW"
+    }
+  },
+  "register_summary": {},
   "features": [],
+  "capability_summary": {},
+  "comparable_specs": {
+    "pin_count": 5,
+    "package_count": 3,
+    "vin_operating_min_v": 0.7,
+    "vin_operating_max_v": 6.0,
+    "vin_abs_max_v": 7.0,
+    "iout_max_a": 0.00057,
+    "temp_min_c": -40,
+    "temp_max_c": 85
+  },
+  "has_timing_data": false,
+  "has_power_sequence": false,
+  "source_contract": {
+    "source": "data/sch_review_export",
+    "source_file": "XC6120_Series.json",
+    "source_schema": "device-knowledge/2.0",
+    "source_type": "normal_ic",
+    "public_export_first": true
+  },
+  "selection_boundary": {
+    "scope": "facts_only_selection_view",
+    "consumer_role": "external_selection_or_comparison_tool",
+    "non_goals": [
+      "ranking",
+      "recommendation",
+      "pricing",
+      "inventory",
+      "lifecycle_policy",
+      "project_specific_weighting"
+    ]
+  },
+  "extraction_date": "2026-05-19",
   "source_file": "XC6120_Series.json"
 }

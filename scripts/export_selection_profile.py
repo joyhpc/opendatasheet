@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""Export Selection Profiles from extracted datasheet JSON.
+"""Export Selection Profiles from public device-knowledge JSON.
 
-Generates per-device selection profile cards and a comparative index
-for component selection and comparison workflows.
+Generates per-device facts-only selection profile cards and a comparative
+index for downstream component selection and comparison workflows.
 
-Reads extracted JSON files (supporting both v1 flat and v2 domains-based
-formats) and produces:
-  - One selection card per device: {mpn}_selection.json
-  - One comparative index: selection_index.json
+Reads public sch-review/device-knowledge exports and produces:
+  - One selection card per normal IC: {mpn}.json
+  - One comparative index: _index.json
+
+The output is intentionally a database-derived view. It exposes normalized
+facts, facets, capability tags, and source links; it does not rank or recommend
+parts. Product-specific selection tools should consume these profiles and apply
+their own scoring, pricing, lifecycle, and project-context policies.
 
 Usage:
     python3 scripts/export_selection_profile.py                     # process all
@@ -27,6 +31,18 @@ DEFAULT_OUTPUT_DIR = Path(__file__).resolve().parent.parent / "data" / "selectio
 
 SCHEMA_VERSION = "selection-profile/1.0"
 INDEX_SCHEMA_VERSION = "selection-index/1.0"
+FACTS_ONLY_BOUNDARY = {
+    "scope": "facts_only_selection_view",
+    "consumer_role": "external_selection_or_comparison_tool",
+    "non_goals": [
+        "ranking",
+        "recommendation",
+        "pricing",
+        "inventory",
+        "lifecycle_policy",
+        "project_specific_weighting",
+    ],
+}
 
 
 # ─── Format Detection & Accessors ──────────────────────────────────
@@ -112,6 +128,18 @@ def get_parametric_data(data: dict) -> dict:
     if fmt == "domains":
         return data["domains"].get("parametric", {})
     return {}
+
+
+def get_capability_blocks(data: dict) -> dict:
+    """Get top-level capability blocks exported for consumer discovery."""
+    blocks = data.get("capability_blocks", {})
+    return blocks if isinstance(blocks, dict) else {}
+
+
+def get_constraint_blocks(data: dict) -> dict:
+    """Get top-level constraint blocks used for review-required facets."""
+    blocks = data.get("constraint_blocks", {})
+    return blocks if isinstance(blocks, dict) else {}
 
 
 def get_component(data: dict) -> dict:
@@ -288,9 +316,9 @@ def _unit_ok(unit: str | None, allowed: tuple[str, ...]) -> bool:
         return True
     if not unit:
         return True
-    normalized = unit.strip().replace("\u00b0", "").replace("\u2103", "C")
+    normalized = _canonical_unit(unit).replace("\u00b0", "")
     for a in allowed:
-        a_norm = a.strip().replace("\u00b0", "").replace("\u2103", "C")
+        a_norm = _canonical_unit(a).replace("\u00b0", "")
         if normalized.lower() == a_norm.lower():
             return True
     return False
@@ -317,6 +345,128 @@ def _format_value_unit(value, unit: str = "") -> str | None:
     if value is None:
         return None
     return f"{value}{unit}"
+
+
+def _canonical_unit(unit: str | None) -> str:
+    """Normalize common unit spellings and legacy mojibake for comparisons."""
+    if not unit:
+        return ""
+    normalized = str(unit).strip()
+    normalized = (
+        normalized
+        .replace("\u00b5", "u")
+        .replace("\u03bc", "u")
+        .replace("碌", "u")
+        .replace("掳", "\u00b0")
+        .replace("\u2103", "\u00b0C")
+    )
+    normalized = re.sub(r"\s+", "", normalized)
+    lower = normalized.lower()
+    aliases = {
+        "a": "A",
+        "ma": "mA",
+        "ua": "uA",
+        "na": "nA",
+        "v": "V",
+        "mv": "mV",
+        "hz": "Hz",
+        "khz": "kHz",
+        "mhz": "MHz",
+        "ghz": "GHz",
+        "c": "C",
+        "\u00b0c": "C",
+        "c/w": "C/W",
+        "\u00b0c/w": "C/W",
+        "w": "W",
+        "mw": "mW",
+    }
+    return aliases.get(lower, normalized)
+
+
+UNIT_FACTORS = {
+    ("A", "A"): 1.0,
+    ("mA", "A"): 0.001,
+    ("uA", "A"): 0.000001,
+    ("nA", "A"): 0.000000001,
+    ("A", "uA"): 1_000_000.0,
+    ("mA", "uA"): 1_000.0,
+    ("uA", "uA"): 1.0,
+    ("nA", "uA"): 0.001,
+    ("V", "V"): 1.0,
+    ("mV", "V"): 0.001,
+    ("V", "mV"): 1_000.0,
+    ("mV", "mV"): 1.0,
+    ("Hz", "Hz"): 1.0,
+    ("kHz", "Hz"): 1_000.0,
+    ("MHz", "Hz"): 1_000_000.0,
+    ("GHz", "Hz"): 1_000_000_000.0,
+    ("Hz", "MHz"): 0.000001,
+    ("kHz", "MHz"): 0.001,
+    ("MHz", "MHz"): 1.0,
+    ("GHz", "MHz"): 1_000.0,
+    ("C", "C"): 1.0,
+    ("C/W", "C/W"): 1.0,
+    ("W", "W"): 1.0,
+    ("mW", "W"): 0.001,
+}
+
+
+def _normalize_value(value, unit: str | None, target_unit: str) -> float | int | None:
+    """Convert numeric value to target_unit when a known conversion exists."""
+    numeric = _safe_numeric(value)
+    if numeric is None:
+        return None
+    source = _canonical_unit(unit)
+    target = _canonical_unit(target_unit)
+    if not source or source == target:
+        return numeric
+    factor = UNIT_FACTORS.get((source, target))
+    if factor is None:
+        return None
+    converted = numeric * factor
+    return int(converted) if float(converted).is_integer() else converted
+
+
+def _spec_number(spec: dict | None, key: str, target_unit: str) -> float | int | None:
+    if not isinstance(spec, dict):
+        return None
+    return _normalize_value(spec.get(key), spec.get("unit"), target_unit)
+
+
+def _spec_preferred_number(
+    spec: dict | None,
+    target_unit: str,
+    order: tuple[str, ...] = ("max", "typ", "min"),
+) -> float | int | None:
+    if not isinstance(spec, dict):
+        return None
+    for key in order:
+        value = _spec_number(spec, key, target_unit)
+        if value is not None:
+            return value
+    return None
+
+
+def _feature_value(value) -> str:
+    """Normalize feature values without losing recognizable protocol names."""
+    text = str(value).strip().lower()
+    text = re.sub(r"\bmipi\s+csi", "mipi_csi", text)
+    text = re.sub(r"\s+", " ", text)
+    return text
+
+
+def _tag_token(value) -> str:
+    text = str(value).strip().lower()
+    text = re.sub(r"[^a-z0-9]+", "_", text)
+    return text.strip("_")
+
+
+def _add_feature(features: set[str], prefix: str, value) -> None:
+    if value is None:
+        return
+    normalized = _feature_value(value)
+    if normalized:
+        features.add(f"{prefix}:{normalized}")
 
 
 # ─── Key Spec Extraction from Raw Electrical Data ───────────────────
@@ -768,11 +918,261 @@ def _extract_packages_and_pin_count(pin_index: dict, design_ctx: dict) -> tuple[
     return sorted(set(packages)), pin_count
 
 
+def _with_operating_aliases(operating_conditions: dict) -> dict:
+    """Add stable range aliases while preserving the source-derived fields."""
+    if not isinstance(operating_conditions, dict):
+        return {}
+    operating = dict(operating_conditions)
+
+    if "vin_range" not in operating:
+        vin_min = operating.get("vin_min")
+        vin_max = operating.get("vin_max")
+        if vin_min is not None and vin_max is not None:
+            operating["vin_range"] = [vin_min, vin_max]
+
+    if "temp_range" not in operating:
+        temp_min = operating.get("temp_min")
+        temp_max = operating.get("temp_max")
+        if temp_min is not None and temp_max is not None:
+            operating["temp_range"] = [temp_min, temp_max]
+            operating.setdefault("temp_unit", "C")
+
+    return operating
+
+
+def _features_from_capabilities(capability_blocks: dict, constraint_blocks: dict) -> list[str]:
+    """Convert capability/constraint blocks into deterministic filter tags."""
+    features: set[str] = set()
+
+    for block_name, block in sorted(capability_blocks.items()):
+        if not isinstance(block, dict):
+            continue
+        block_token = _tag_token(block_name)
+        if block_token:
+            features.add(f"capability:{block_token}")
+
+        block_class = block.get("class")
+        if block_class:
+            _add_feature(features, "capability_class", block_class)
+
+        protocols = block.get("protocols")
+        if isinstance(protocols, list):
+            for protocol in protocols:
+                _add_feature(features, "protocol", protocol)
+
+    serial_bridge = capability_blocks.get("serial_video_bridge")
+    if isinstance(serial_bridge, dict) and serial_bridge.get("present", True):
+        features.add("function:automotive_video_serdes")
+        _add_feature(features, "role", serial_bridge.get("device_role"))
+        _add_feature(features, "system_path", serial_bridge.get("system_path"))
+
+        for link_family in serial_bridge.get("link_families") or []:
+            _add_feature(features, "link_family", link_family)
+
+        for section_name in ("video_input", "video_output"):
+            section = serial_bridge.get(section_name)
+            if not isinstance(section, dict):
+                continue
+            _add_feature(features, section_name, section.get("protocol"))
+            for phy in section.get("phy_types") or []:
+                _add_feature(features, "phy", phy)
+
+        control_plane = serial_bridge.get("control_plane")
+        if isinstance(control_plane, dict):
+            for protocol in control_plane.get("protocols") or []:
+                _add_feature(features, "control", protocol)
+
+    mipi_phy = capability_blocks.get("mipi_phy")
+    if isinstance(mipi_phy, dict) and mipi_phy.get("present", True):
+        features.add("function:mipi_phy")
+        for phy in mipi_phy.get("phy_types") or []:
+            _add_feature(features, "phy", phy)
+        for direction in mipi_phy.get("directions") or []:
+            _add_feature(features, "mipi_direction", direction)
+        _add_feature(features, "transport", mipi_phy.get("transport"))
+
+    for block_name, block in sorted(constraint_blocks.items()):
+        if isinstance(block, dict) and block.get("review_required"):
+            token = _tag_token(block_name)
+            if token:
+                features.add(f"review_required:{token}")
+
+    return sorted(features)
+
+
+def _collect_phy_types(*sections: dict | None) -> list[str]:
+    values: set[str] = set()
+    for section in sections:
+        if not isinstance(section, dict):
+            continue
+        for phy in section.get("phy_types") or []:
+            if phy:
+                values.add(str(phy))
+    return sorted(values)
+
+
+def _build_capability_summary(capability_blocks: dict, constraint_blocks: dict) -> dict:
+    """Build a compact capability view for comparison tools."""
+    summary: dict = {
+        "blocks": sorted(capability_blocks),
+        "review_required": sorted(
+            name for name, block in constraint_blocks.items()
+            if isinstance(block, dict) and block.get("review_required")
+        ),
+    }
+
+    serial_bridge = capability_blocks.get("serial_video_bridge")
+    if isinstance(serial_bridge, dict) and serial_bridge.get("present", True):
+        video_input = serial_bridge.get("video_input") or {}
+        video_output = serial_bridge.get("video_output") or {}
+        serial_links = serial_bridge.get("serial_links") or {}
+        bridge_summary = {
+            "device_role": serial_bridge.get("device_role"),
+            "application_domain": serial_bridge.get("application_domain"),
+            "system_path": serial_bridge.get("system_path"),
+            "link_families": serial_bridge.get("link_families") or [],
+            "link_direction": serial_bridge.get("link_direction"),
+            "serial_link_count": serial_links.get("port_count"),
+            "video_input_protocol": video_input.get("protocol"),
+            "video_output_protocol": video_output.get("protocol"),
+            "video_input_port_count": video_input.get("port_count"),
+            "video_output_port_count": video_output.get("port_count"),
+            "phy_types": _collect_phy_types(video_input, video_output),
+        }
+        summary["serial_video_bridge"] = {
+            key: value for key, value in bridge_summary.items()
+            if value not in (None, [], {})
+        }
+
+    mipi_phy = capability_blocks.get("mipi_phy")
+    if isinstance(mipi_phy, dict) and mipi_phy.get("present", True):
+        mipi_summary = {
+            "phy_types": mipi_phy.get("phy_types") or [],
+            "directions": mipi_phy.get("directions") or [],
+            "transport": mipi_phy.get("transport"),
+        }
+        summary["mipi_phy"] = {
+            key: value for key, value in mipi_summary.items()
+            if value not in (None, [], {})
+        }
+
+    interfaces = {}
+    for block_name, block in sorted(capability_blocks.items()):
+        if not isinstance(block, dict):
+            continue
+        protocols = block.get("protocols")
+        if not protocols:
+            continue
+        interfaces[block_name] = {
+            "class": block.get("class"),
+            "protocols": protocols,
+        }
+    if interfaces:
+        summary["interfaces"] = interfaces
+
+    return {key: value for key, value in summary.items() if value not in (None, [], {})}
+
+
+def _range_from_operating(operating_conditions: dict, key: str) -> tuple[float | int | None, float | int | None]:
+    if not isinstance(operating_conditions, dict):
+        return None, None
+    range_value = operating_conditions.get(f"{key}_range")
+    if isinstance(range_value, list) and len(range_value) >= 2:
+        return _safe_numeric(range_value[0]), _safe_numeric(range_value[1])
+    return (
+        _safe_numeric(operating_conditions.get(f"{key}_min")),
+        _safe_numeric(operating_conditions.get(f"{key}_max")),
+    )
+
+
+def _build_comparable_specs(
+    key_specs: dict,
+    operating_conditions: dict,
+    thermal_summary: dict,
+    packages: list[str],
+    pin_count: int,
+    capability_summary: dict,
+) -> dict:
+    """Build normalized numeric fields for external filtering and comparison."""
+    facts: dict[str, float | int] = {}
+
+    if pin_count:
+        facts["pin_count"] = pin_count
+    facts["package_count"] = len(packages)
+
+    vin_min, vin_max = _range_from_operating(operating_conditions, "vin")
+    if vin_min is None:
+        vin_min = _spec_number(key_specs.get("input_voltage"), "min", "V")
+    if vin_max is None:
+        vin_max = _spec_number(key_specs.get("input_voltage"), "max", "V")
+    if vin_min is not None:
+        facts["vin_operating_min_v"] = vin_min
+    if vin_max is not None:
+        facts["vin_operating_max_v"] = vin_max
+
+    vin_abs_max = _spec_number(key_specs.get("input_voltage_abs_max"), "max", "V")
+    if vin_abs_max is not None:
+        facts["vin_abs_max_v"] = vin_abs_max
+
+    iout_max = _safe_numeric(operating_conditions.get("iout_max"))
+    if iout_max is None:
+        iout_max = _spec_preferred_number(key_specs.get("output_current"), "A", ("max", "typ"))
+    elif isinstance(key_specs.get("output_current"), dict):
+        output_unit = key_specs["output_current"].get("unit")
+        normalized_iout = _normalize_value(iout_max, output_unit, "A")
+        if normalized_iout is not None:
+            iout_max = normalized_iout
+    if iout_max is not None and iout_max > 0:
+        facts["iout_max_a"] = iout_max
+
+    iq_typ = _spec_preferred_number(key_specs.get("quiescent_current"), "uA", ("typ", "max", "min"))
+    if iq_typ is not None:
+        facts["iq_typ_ua"] = iq_typ
+
+    fsw_typ = _spec_preferred_number(key_specs.get("switching_frequency"), "Hz", ("typ", "max", "min"))
+    if fsw_typ is not None:
+        facts["switching_frequency_hz"] = fsw_typ
+
+    vref_typ = _spec_preferred_number(key_specs.get("reference_voltage"), "V", ("typ", "max", "min"))
+    if vref_typ is not None:
+        facts["reference_voltage_v"] = vref_typ
+
+    dropout_typ = _spec_preferred_number(key_specs.get("dropout_voltage"), "mV", ("typ", "max", "min"))
+    if dropout_typ is not None:
+        facts["dropout_voltage_mv"] = dropout_typ
+
+    temp_min, temp_max = _range_from_operating(operating_conditions, "temp")
+    if temp_min is not None:
+        facts["temp_min_c"] = temp_min
+    if temp_max is not None:
+        facts["temp_max_c"] = temp_max
+    tj_max = _safe_numeric(operating_conditions.get("tj_max"))
+    if tj_max is not None:
+        facts["tj_max_c"] = tj_max
+
+    theta_ja = _spec_preferred_number(thermal_summary.get("theta_ja"), "C/W", ("typ", "max", "min"))
+    if theta_ja is not None:
+        facts["theta_ja_c_per_w"] = theta_ja
+
+    serial_video = capability_summary.get("serial_video_bridge")
+    if isinstance(serial_video, dict):
+        for source_key, fact_key in (
+            ("serial_link_count", "serial_video_link_count"),
+            ("video_input_port_count", "video_input_port_count"),
+            ("video_output_port_count", "video_output_port_count"),
+        ):
+            value = _safe_numeric(serial_video.get(source_key))
+            if value is not None:
+                facts[fact_key] = value
+
+    return facts
+
+
 # ─── Selection Profile Card ────────────────────────────────────────
 
 
 def build_selection_card(data: dict, source_file: str = "") -> dict | None:
-    """Build a selection profile card from extracted JSON data.
+    """Build a selection profile card from public export JSON data.
 
     Handles both v1 (flat) and v2 (domains-based) input formats.
     Returns None if the device lacks a valid MPN.
@@ -826,6 +1226,7 @@ def build_selection_card(data: dict, source_file: str = "") -> dict | None:
             iout_max = output_current.get("typ")
         if iout_max is not None:
             operating_conditions.setdefault("iout_max", iout_max)
+    operating_conditions = _with_operating_aliases(operating_conditions)
 
     # --- Pin count and packages ---
     pin_index = get_pin_index(data)
@@ -846,9 +1247,24 @@ def build_selection_card(data: dict, source_file: str = "") -> dict | None:
     # --- Register summary ---
     register_data = get_register_data(data)
     register_summary = _build_register_summary(register_data)
-    features = []
+    feature_set: set[str] = set()
     if register_data:
-        features.append("register_interface")
+        feature_set.add("register_interface")
+
+    capability_blocks = get_capability_blocks(data)
+    constraint_blocks = get_constraint_blocks(data)
+    feature_set.update(_features_from_capabilities(capability_blocks, constraint_blocks))
+    capability_summary = _build_capability_summary(capability_blocks, constraint_blocks)
+    features = sorted(feature_set)
+
+    comparable_specs = _build_comparable_specs(
+        key_specs,
+        operating_conditions,
+        thermal_summary,
+        packages,
+        pin_count,
+        capability_summary,
+    )
 
     # --- Timing and power sequence presence ---
     timing_data = get_timing_data(data)
@@ -864,6 +1280,7 @@ def build_selection_card(data: dict, source_file: str = "") -> dict | None:
         power_seq_data.get("power_sequence_summary")
     )
 
+    source_name = source_file or data.get("pdf_name", "")
     card = {
         "_schema": SCHEMA_VERSION,
         "mpn": mpn,
@@ -878,10 +1295,20 @@ def build_selection_card(data: dict, source_file: str = "") -> dict | None:
         "thermal_summary": thermal_summary,
         "register_summary": register_summary,
         "features": features,
+        "capability_summary": capability_summary,
+        "comparable_specs": comparable_specs,
         "has_timing_data": has_timing_data,
         "has_power_sequence": has_power_sequence,
+        "source_contract": {
+            "source": "data/sch_review_export",
+            "source_file": source_name,
+            "source_schema": data.get("_schema"),
+            "source_type": data.get("_type") or ("domains" if fmt == "domains" else "flat"),
+            "public_export_first": True,
+        },
+        "selection_boundary": FACTS_ONLY_BOUNDARY,
         "extraction_date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
-        "source_file": source_file or data.get("pdf_name", ""),
+        "source_file": source_name,
     }
 
     return card
@@ -893,16 +1320,36 @@ def build_selection_card(data: dict, source_file: str = "") -> dict | None:
 def build_selection_index(cards: list[dict]) -> dict:
     """Build the comparative selection index from all cards."""
     devices = []
+    categories: dict[str, list[str]] = {}
+    category_facets: set[str] = set()
+    manufacturer_facets: set[str] = set()
+    feature_facets: set[str] = set()
+    package_facets: set[str] = set()
 
     for card in cards:
         mpn = card["mpn"]
         category = card.get("category", "Unknown")
+        manufacturer = card.get("manufacturer")
+        comparable = card.get("comparable_specs") or {}
+        packages = card.get("packages") or []
+        features = card.get("features") or []
+
+        categories.setdefault(category, []).append(mpn)
+        category_facets.add(category)
+        if manufacturer:
+            manufacturer_facets.add(manufacturer)
+        feature_facets.update(feature for feature in features if isinstance(feature, str))
+        package_facets.update(package for package in packages if isinstance(package, str))
 
         # Extract vin_range string
         vin_range = None
         oc = card.get("operating_conditions", {})
-        vin_min = oc.get("vin_min")
-        vin_max = oc.get("vin_max")
+        vin_min = comparable.get("vin_operating_min_v")
+        vin_max = comparable.get("vin_operating_max_v")
+        if vin_min is None:
+            vin_min = oc.get("vin_min")
+        if vin_max is None:
+            vin_max = oc.get("vin_max")
         if vin_min is not None or vin_max is not None:
             vin_range = _format_range(vin_min, vin_max, "V")
         else:
@@ -924,11 +1371,12 @@ def build_selection_index(cards: list[dict]) -> dict:
                         )
                         break
 
-        # Extract iout_max string
-        iout_max = None
-        iout_val = oc.get("iout_max")
+        # Extract iout_max numeric and string variants.
+        iout_max = comparable.get("iout_max_a")
+        iout_max_label = None
+        iout_val = iout_max if iout_max is not None else oc.get("iout_max")
         if iout_val is not None:
-            iout_max = _format_value_unit(iout_val, "A")
+            iout_max_label = _format_value_unit(iout_val, "A")
         else:
             key_specs = card.get("key_specs", {})
             if isinstance(key_specs, dict):
@@ -936,13 +1384,15 @@ def build_selection_index(cards: list[dict]) -> dict:
                 if isinstance(spec, dict):
                     val = spec.get("max") or spec.get("typ")
                     if val is not None:
-                        iout_max = _format_value_unit(val, spec.get("unit", "A"))
+                        iout_max_label = _format_value_unit(val, spec.get("unit", "A"))
+                        iout_max = _normalize_value(val, spec.get("unit"), "A")
             else:
                 for spec in key_specs:
                     if isinstance(spec, dict) and spec.get("name") == "output_current":
                         val = spec.get("max") or spec.get("typ")
                         if val is not None:
-                            iout_max = _format_value_unit(val, spec.get("unit", "A"))
+                            iout_max_label = _format_value_unit(val, spec.get("unit", "A"))
+                            iout_max = _normalize_value(val, spec.get("unit"), "A")
                         break
 
         key_spec_count = len(card.get("key_specs", {}))
@@ -950,20 +1400,49 @@ def build_selection_index(cards: list[dict]) -> dict:
 
         devices.append({
             "mpn": mpn,
+            "manufacturer": manufacturer,
             "category": category,
+            "vin_min": vin_min,
+            "vin_max": vin_max,
             "vin_range": vin_range,
             "iout_max": iout_max,
+            "iout_max_label": iout_max_label,
+            "iq_typ": comparable.get("iq_typ_ua"),
+            "pin_count": comparable.get("pin_count"),
+            "package_count": comparable.get("package_count", len(packages)),
+            "packages": packages,
+            "features": features,
+            "comparable_specs": comparable,
             "key_spec_count": key_spec_count,
             "profile_file": f"{safe_name}.json",
+            "source_file": card.get("source_file"),
         })
 
     # Sort by category then MPN
     devices.sort(key=lambda d: (d.get("category", ""), d.get("mpn", "")))
+    for names in categories.values():
+        names.sort()
 
     return {
         "_schema": INDEX_SCHEMA_VERSION,
         "generated_at": datetime.now(timezone.utc).isoformat(),
+        "selection_boundary": FACTS_ONLY_BOUNDARY,
+        "source_contract": {
+            "source": "data/selection_profile/*.json",
+            "profile_schema": SCHEMA_VERSION,
+            "source_schema": "device-knowledge/2.0",
+            "source_type": "normal_ic",
+            "public_export_first": True,
+        },
         "device_count": len(cards),
+        "total_devices": len(cards),
+        "categories": dict(sorted(categories.items())),
+        "filter_facets": {
+            "categories": sorted(category_facets),
+            "manufacturers": sorted(manufacturer_facets),
+            "features": sorted(feature_facets),
+            "packages": sorted(package_facets),
+        },
         "devices": devices,
     }
 
@@ -972,7 +1451,7 @@ def build_selection_index(cards: list[dict]) -> dict:
 
 
 def process_file(path: Path) -> dict | None:
-    """Process a single extracted JSON file into a selection card."""
+    """Process a single public export JSON file into a selection card."""
     try:
         with open(path, encoding="utf-8") as fp:
             data = json.load(fp)
@@ -1010,6 +1489,11 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         default=DEFAULT_OUTPUT_DIR,
         help="Directory for generated selection profile files.",
+    )
+    parser.add_argument(
+        "--summary",
+        action="store_true",
+        help="Print only the final summary instead of one line per exported profile.",
     )
     return parser.parse_args()
 
@@ -1083,9 +1567,14 @@ def main():
             errors += 1
             continue
 
-        n_specs = len(card.get("key_specs", []))
-        n_pkgs = len(card.get("packages", []))
-        print(f"  {mpn:25s} {card['category']:12s} {n_specs} specs, {n_pkgs} pkgs -> {out_path.name}")
+        if not args.summary:
+            n_specs = len(card.get("key_specs", []))
+            n_pkgs = len(card.get("packages", []))
+            n_features = len(card.get("features", []))
+            print(
+                f"  {mpn:25s} {card['category']:12s} "
+                f"{n_specs} specs, {n_pkgs} pkgs, {n_features} tags -> {out_path.name}"
+            )
         cards.append(card)
         written_files.add(out_path.name)
 

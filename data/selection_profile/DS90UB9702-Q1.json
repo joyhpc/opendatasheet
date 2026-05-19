@@ -3,34 +3,94 @@
   "mpn": "DS90UB9702-Q1",
   "manufacturer": "Texas Instruments",
   "category": "Automotive Video SerDes",
-  "description": "FPD-Link IV camera ingress hub aggregating up to four sensors into MIPI CSI-2 D-PHY outputs.",
-  "key_specs": {
-    "forward_link_rate": {
-      "max": 7.55,
-      "unit": "Gbps"
-    },
-    "backward_link_rate": {
-      "max": 47.1875,
-      "unit": "Mbps"
-    }
-  },
-  "operating_conditions": {
-    "temp_range_c": [
-      -40,
-      105
-    ]
-  },
-  "packages": [
-    "VQFNP-88"
-  ],
-  "pin_count": 88,
+  "description": "Automotive FPD-Link IV deserializer hub with D-PHY CSI-2 output",
+  "key_specs": {},
+  "operating_conditions": {},
+  "pin_count": 0,
+  "packages": [],
   "thermal": {},
+  "thermal_summary": {},
+  "register_summary": {},
   "features": [
+    "capability:mipi_phy",
+    "capability:serial_video_bridge",
+    "capability_class:mipi_phy",
+    "capability_class:serial_video_bridge",
+    "control:gpio",
+    "control:i2c",
+    "control:spi",
     "function:automotive_video_serdes",
+    "function:mipi_phy",
+    "link_family:fpd-link iv",
+    "mipi_direction:tx",
+    "phy:d-phy",
+    "review_required:mipi_phy",
+    "review_required:serial_video_bridge",
     "role:aggregator",
     "system_path:camera_module_to_domain_controller",
-    "link_family:fpd-link iv",
-    "video_output:mipi_csi-2",
-    "phy:d-phy"
-  ]
+    "transport:csi-2",
+    "video_output:mipi_csi-2"
+  ],
+  "capability_summary": {
+    "blocks": [
+      "mipi_phy",
+      "serial_video_bridge"
+    ],
+    "review_required": [
+      "mipi_phy",
+      "serial_video_bridge"
+    ],
+    "serial_video_bridge": {
+      "device_role": "aggregator",
+      "application_domain": "automotive_camera",
+      "system_path": "camera_module_to_domain_controller",
+      "link_families": [
+        "FPD-Link IV"
+      ],
+      "link_direction": "serial_in_to_video_out",
+      "serial_link_count": 4,
+      "video_output_protocol": "MIPI CSI-2",
+      "video_output_port_count": 3,
+      "phy_types": [
+        "D-PHY"
+      ]
+    },
+    "mipi_phy": {
+      "phy_types": [
+        "D-PHY"
+      ],
+      "directions": [
+        "TX"
+      ],
+      "transport": "CSI-2"
+    }
+  },
+  "comparable_specs": {
+    "package_count": 0,
+    "serial_video_link_count": 4,
+    "video_output_port_count": 3
+  },
+  "has_timing_data": false,
+  "has_power_sequence": false,
+  "source_contract": {
+    "source": "data/sch_review_export",
+    "source_file": "DS90UB9702-Q1.json",
+    "source_schema": "device-knowledge/2.0",
+    "source_type": "normal_ic",
+    "public_export_first": true
+  },
+  "selection_boundary": {
+    "scope": "facts_only_selection_view",
+    "consumer_role": "external_selection_or_comparison_tool",
+    "non_goals": [
+      "ranking",
+      "recommendation",
+      "pricing",
+      "inventory",
+      "lifecycle_policy",
+      "project_specific_weighting"
+    ]
+  },
+  "extraction_date": "2026-05-19",
+  "source_file": "DS90UB9702-Q1.json"
 }

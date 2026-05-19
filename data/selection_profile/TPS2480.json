@@ -7,59 +7,88 @@
   "key_specs": {
     "input_voltage": {
       "max": 6,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "Logic Hi input level"
     },
     "quiescent_current": {
       "typ": 0.7,
       "max": 1.0,
-      "unit": "mA"
+      "unit": "mA",
+      "parameter": "Quiescent current (VS)"
     },
     "reference_voltage": {
       "min": 3.9,
       "typ": 4,
       "max": 4.1,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "Reference voltage"
     },
     "enable_threshold": {
       "min": 1.32,
       "typ": 1.35,
       "max": 1.38,
-      "unit": "V"
-    },
-    "power_good_threshold": {
-      "min": 0.8,
-      "typ": 1.25,
-      "max": 1.7,
-      "unit": "V"
-    },
-    "output_current": {
-      "typ": 8,
-      "max": 20,
-      "unit": "µA"
+      "unit": "V",
+      "parameter": "Threshold VEN going high"
     },
     "input_voltage_abs_max": {
+      "min": -0.3,
       "max": 100,
       "unit": "V"
     }
   },
   "operating_conditions": {
-    "vin_range": [
-      null,
-      6
-    ],
-    "iout_max": 20,
+    "temp_min": -40,
+    "temp_max": 125,
+    "tj_max": 125,
+    "vin_min": null,
+    "vin_max": 6,
     "temp_range": [
       -40,
       125
     ],
-    "temp_unit": "C",
-    "tj_max": 125
+    "temp_unit": "C"
   },
+  "pin_count": 20,
   "packages": [
     "20-Pin TSSOP"
   ],
-  "pin_count": 20,
   "thermal": {},
+  "thermal_summary": {},
+  "register_summary": {},
   "features": [],
+  "capability_summary": {},
+  "comparable_specs": {
+    "pin_count": 20,
+    "package_count": 1,
+    "vin_operating_max_v": 6,
+    "vin_abs_max_v": 100,
+    "iq_typ_ua": 700,
+    "reference_voltage_v": 4,
+    "temp_min_c": -40,
+    "temp_max_c": 125,
+    "tj_max_c": 125
+  },
+  "has_timing_data": false,
+  "has_power_sequence": false,
+  "source_contract": {
+    "source": "data/sch_review_export",
+    "source_file": "TPS2480.json",
+    "source_schema": "device-knowledge/2.0",
+    "source_type": "normal_ic",
+    "public_export_first": true
+  },
+  "selection_boundary": {
+    "scope": "facts_only_selection_view",
+    "consumer_role": "external_selection_or_comparison_tool",
+    "non_goals": [
+      "ranking",
+      "recommendation",
+      "pricing",
+      "inventory",
+      "lifecycle_policy",
+      "project_specific_weighting"
+    ]
+  },
+  "extraction_date": "2026-05-19",
   "source_file": "TPS2480.json"
 }

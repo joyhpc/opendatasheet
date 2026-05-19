@@ -8,82 +8,107 @@
     "output_voltage": {
       "min": 0.8,
       "max": 6,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "Output Voltage Range"
     },
     "output_current": {
       "min": 1.05,
       "typ": 1.6,
       "max": 2.15,
-      "unit": "A"
+      "unit": "A",
+      "parameter": "Output Current Limit"
     },
     "quiescent_current": {
       "typ": 80,
       "max": 115,
-      "unit": "µA"
+      "unit": "µA",
+      "parameter": "Ground Pin Current"
     },
-    "shutdown_current": {
-      "typ": 1,
-      "max": 2.5,
-      "unit": "µA"
+    "dropout_voltage": {
+      "typ": 80,
+      "max": 130,
+      "unit": "mV",
+      "parameter": "Dropout Voltage"
     },
     "reference_voltage": {
       "min": 0.789,
       "typ": 0.8,
       "max": 0.824,
-      "unit": "V"
-    },
-    "dropout_voltage": {
-      "typ": 80,
-      "max": 130,
-      "unit": "mV"
+      "unit": "V",
+      "parameter": "Internal Reference Voltage"
     },
     "enable_threshold": {
       "min": 1.2,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "EN Pin High-Level Input Voltage"
     },
     "uvlo_threshold": {
       "min": 1.9,
       "typ": 2,
       "max": 2.1,
-      "unit": "V"
-    },
-    "line_regulation": {
-      "typ": 0.004,
-      "max": 0.029,
-      "unit": "%/V"
-    },
-    "output_voltage_accuracy": {
-      "min": -2,
-      "max": 2,
-      "unit": "%"
+      "unit": "V",
+      "parameter": "Under-Voltage Lockout Thresholds"
     },
     "thermal_shutdown": {
       "typ": 170,
-      "unit": "°C"
-    },
-    "input_voltage_abs_max": {
-      "max": 8,
-      "unit": "V"
+      "unit": "°C",
+      "parameter": "Thermal Shutdown Temperature"
     }
   },
   "operating_conditions": {
-    "vout_range": [
-      0.8,
-      6
-    ],
-    "iout_max": 2.15,
-    "tj_max": 150
+    "tj_max": 150,
+    "iout_max": 2.15
   },
+  "pin_count": 9,
   "packages": [
     "TDFN-3×3-8CL"
   ],
-  "pin_count": 9,
   "thermal": {
     "theta_ja": {
       "typ": 53,
       "unit": "°C/W"
     }
   },
+  "thermal_summary": {
+    "theta_ja": {
+      "typ": 53,
+      "unit": "°C/W"
+    }
+  },
+  "register_summary": {},
   "features": [],
+  "capability_summary": {},
+  "comparable_specs": {
+    "pin_count": 9,
+    "package_count": 1,
+    "iout_max_a": 2.15,
+    "iq_typ_ua": 80,
+    "reference_voltage_v": 0.8,
+    "dropout_voltage_mv": 80,
+    "tj_max_c": 150,
+    "theta_ja_c_per_w": 53
+  },
+  "has_timing_data": false,
+  "has_power_sequence": false,
+  "source_contract": {
+    "source": "data/sch_review_export",
+    "source_file": "SGM2048.json",
+    "source_schema": "device-knowledge/2.0",
+    "source_type": "normal_ic",
+    "public_export_first": true
+  },
+  "selection_boundary": {
+    "scope": "facts_only_selection_view",
+    "consumer_role": "external_selection_or_comparison_tool",
+    "non_goals": [
+      "ranking",
+      "recommendation",
+      "pricing",
+      "inventory",
+      "lifecycle_policy",
+      "project_specific_weighting"
+    ]
+  },
+  "extraction_date": "2026-05-19",
   "source_file": "SGM2048.json"
 }

@@ -5,34 +5,118 @@
   "category": "Automotive Video SerDes",
   "description": "Dual GMSL2/GMSL1 to CSI-2 Deserializer",
   "key_specs": {
-    "enable_threshold": {
-      "unit": "V"
-    },
     "input_voltage_abs_max": {
+      "min": -0.3,
       "max": 3.9,
       "unit": "V"
     }
   },
   "operating_conditions": {},
+  "pin_count": 49,
   "packages": [
     "TQFN-48"
   ],
-  "pin_count": 49,
   "thermal": {
     "power_dissipation": {
       "max": 2200,
       "unit": "mW"
     }
   },
+  "thermal_summary": {
+    "power_dissipation": {
+      "max": 2200,
+      "unit": "mW"
+    }
+  },
+  "register_summary": {},
   "features": [
+    "capability:mipi_phy",
+    "capability:serial_video_bridge",
+    "capability_class:mipi_phy",
+    "capability_class:serial_video_bridge",
+    "control:gpio",
+    "control:i2c",
+    "control:spi",
+    "control:uart",
     "function:automotive_video_serdes",
-    "role:deserializer",
-    "link_family:gmsl2",
+    "function:mipi_phy",
     "link_family:gmsl1",
-    "video_output:mipi_csi-2",
-    "phy:d-phy",
+    "link_family:gmsl2",
+    "mipi_direction:tx",
     "phy:c-phy",
-    "system_path:camera_module_to_domain_controller"
+    "phy:d-phy",
+    "review_required:mipi_phy",
+    "review_required:serial_video_bridge",
+    "role:deserializer",
+    "system_path:camera_module_to_domain_controller",
+    "transport:csi-2",
+    "video_output:mipi_csi-2"
   ],
+  "capability_summary": {
+    "blocks": [
+      "mipi_phy",
+      "serial_video_bridge"
+    ],
+    "review_required": [
+      "mipi_phy",
+      "serial_video_bridge"
+    ],
+    "serial_video_bridge": {
+      "device_role": "deserializer",
+      "application_domain": "automotive_camera",
+      "system_path": "camera_module_to_domain_controller",
+      "link_families": [
+        "GMSL2",
+        "GMSL1"
+      ],
+      "link_direction": "serial_in_to_video_out",
+      "serial_link_count": 2,
+      "video_output_protocol": "MIPI CSI-2",
+      "video_output_port_count": 2,
+      "phy_types": [
+        "C-PHY",
+        "D-PHY"
+      ]
+    },
+    "mipi_phy": {
+      "phy_types": [
+        "C-PHY",
+        "D-PHY"
+      ],
+      "directions": [
+        "TX"
+      ],
+      "transport": "CSI-2"
+    }
+  },
+  "comparable_specs": {
+    "pin_count": 49,
+    "package_count": 1,
+    "vin_abs_max_v": 3.9,
+    "serial_video_link_count": 2,
+    "video_output_port_count": 2
+  },
+  "has_timing_data": false,
+  "has_power_sequence": false,
+  "source_contract": {
+    "source": "data/sch_review_export",
+    "source_file": "MAX96718A.json",
+    "source_schema": "device-knowledge/2.0",
+    "source_type": "normal_ic",
+    "public_export_first": true
+  },
+  "selection_boundary": {
+    "scope": "facts_only_selection_view",
+    "consumer_role": "external_selection_or_comparison_tool",
+    "non_goals": [
+      "ranking",
+      "recommendation",
+      "pricing",
+      "inventory",
+      "lifecycle_policy",
+      "project_specific_weighting"
+    ]
+  },
+  "extraction_date": "2026-05-19",
   "source_file": "MAX96718A.json"
 }

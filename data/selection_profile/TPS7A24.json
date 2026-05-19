@@ -9,85 +9,109 @@
       "min": 1.22,
       "typ": 1.24,
       "max": 1.26,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "Output voltage accuracy"
     },
     "output_current": {
       "min": 250,
       "typ": 410,
       "max": 620,
-      "unit": "mA"
+      "unit": "mA",
+      "parameter": "Output current limit"
     },
     "quiescent_current": {
       "typ": 2,
       "max": 4.5,
-      "unit": "µA"
-    },
-    "shutdown_current": {
-      "typ": 325,
-      "max": 650,
-      "unit": "nA"
-    },
-    "reference_voltage": {
-      "typ": 1.24,
-      "unit": "V"
+      "unit": "µA",
+      "parameter": "Ground pin current"
     },
     "dropout_voltage": {
       "typ": 110,
       "max": 160,
-      "unit": "mV"
+      "unit": "mV",
+      "parameter": "Dropout voltage"
+    },
+    "reference_voltage": {
+      "typ": 1.24,
+      "unit": "V",
+      "parameter": "Feedback voltage"
     },
     "enable_threshold": {
       "min": 0.9,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "Enable pin high-level input voltage"
     },
     "uvlo_threshold": {
       "min": 1.95,
       "typ": 2.15,
       "max": 2.35,
-      "unit": "V"
-    },
-    "line_regulation": {
-      "min": -0.25,
-      "max": 0.25,
-      "unit": "%"
-    },
-    "load_regulation": {
-      "min": -0.5,
-      "max": 0.5,
-      "unit": "%"
-    },
-    "output_voltage_accuracy": {
-      "min": -1.25,
-      "max": 1.25,
-      "unit": "%"
+      "unit": "V",
+      "parameter": "UVLO threshold rising"
     },
     "thermal_shutdown": {
       "typ": 165,
-      "unit": "°C"
+      "unit": "°C",
+      "parameter": "Thermal shutdown temperature"
     },
     "input_voltage_abs_max": {
+      "min": -0.3,
       "max": 20,
       "unit": "V"
     }
   },
   "operating_conditions": {
-    "vout_range": [
-      1.22,
-      1.26
-    ],
+    "temp_min": -50,
+    "temp_max": 150,
+    "tj_max": 150,
     "iout_max": 620,
     "temp_range": [
       -50,
       150
     ],
-    "temp_unit": "C",
-    "tj_max": 150
+    "temp_unit": "C"
   },
+  "pin_count": 5,
   "packages": [
     "SOT-23-5"
   ],
-  "pin_count": 5,
   "thermal": {},
+  "thermal_summary": {},
+  "register_summary": {},
   "features": [],
+  "capability_summary": {},
+  "comparable_specs": {
+    "pin_count": 5,
+    "package_count": 1,
+    "vin_abs_max_v": 20,
+    "iout_max_a": 0.62,
+    "iq_typ_ua": 2,
+    "reference_voltage_v": 1.24,
+    "dropout_voltage_mv": 110,
+    "temp_min_c": -50,
+    "temp_max_c": 150,
+    "tj_max_c": 150
+  },
+  "has_timing_data": false,
+  "has_power_sequence": false,
+  "source_contract": {
+    "source": "data/sch_review_export",
+    "source_file": "TPS7A24.json",
+    "source_schema": "device-knowledge/2.0",
+    "source_type": "normal_ic",
+    "public_export_first": true
+  },
+  "selection_boundary": {
+    "scope": "facts_only_selection_view",
+    "consumer_role": "external_selection_or_comparison_tool",
+    "non_goals": [
+      "ranking",
+      "recommendation",
+      "pricing",
+      "inventory",
+      "lifecycle_policy",
+      "project_specific_weighting"
+    ]
+  },
+  "extraction_date": "2026-05-19",
   "source_file": "TPS7A24.json"
 }

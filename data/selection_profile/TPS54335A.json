@@ -5,49 +5,61 @@
   "category": "Buck",
   "description": "4.5-V to 28-V Input, 3-A Output, Synchronous Step-Down DC-DC Converter",
   "key_specs": {
-    "switching_frequency": {
-      "min": 50,
-      "max": 1500,
-      "unit": "kHz"
-    },
-    "reference_voltage": {
-      "min": 0.7936,
-      "typ": 0.8,
-      "max": 0.8064,
-      "unit": "V"
-    },
-    "enable_threshold": {
-      "typ": 1.21,
-      "max": 1.28,
-      "unit": "V"
-    },
-    "soft_start_time": {
-      "typ": 2.3,
-      "unit": "µA"
-    },
-    "thermal_shutdown": {
-      "min": 160,
-      "typ": 175,
-      "unit": "°C"
-    },
     "input_voltage_abs_max": {
+      "min": -0.3,
       "max": 30,
       "unit": "V"
     }
   },
   "operating_conditions": {
+    "temp_min": -40,
+    "temp_max": 150,
+    "tj_max": 150,
     "temp_range": [
       -40,
       150
     ],
-    "temp_unit": "C",
-    "tj_max": 150
+    "temp_unit": "C"
   },
+  "pin_count": 11,
   "packages": [
     "SO PowerPAD (8)",
     "VSON (10)"
   ],
-  "pin_count": 11,
   "thermal": {},
-  "features": []
+  "thermal_summary": {},
+  "register_summary": {},
+  "features": [],
+  "capability_summary": {},
+  "comparable_specs": {
+    "pin_count": 11,
+    "package_count": 2,
+    "vin_abs_max_v": 30,
+    "temp_min_c": -40,
+    "temp_max_c": 150,
+    "tj_max_c": 150
+  },
+  "has_timing_data": false,
+  "has_power_sequence": false,
+  "source_contract": {
+    "source": "data/sch_review_export",
+    "source_file": "TPS54335A.json",
+    "source_schema": "device-knowledge/2.0",
+    "source_type": "normal_ic",
+    "public_export_first": true
+  },
+  "selection_boundary": {
+    "scope": "facts_only_selection_view",
+    "consumer_role": "external_selection_or_comparison_tool",
+    "non_goals": [
+      "ranking",
+      "recommendation",
+      "pricing",
+      "inventory",
+      "lifecycle_policy",
+      "project_specific_weighting"
+    ]
+  },
+  "extraction_date": "2026-05-19",
+  "source_file": "TPS54335A.json"
 }

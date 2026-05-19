@@ -5,23 +5,26 @@
   "category": "Logic",
   "description": "TinyLogic ULP-A Buffer with Three-State Output",
   "key_specs": {
-    "enable_threshold": {
-      "typ": 0.5,
-      "unit": "V"
-    },
     "input_voltage_abs_max": {
+      "min": -0.5,
       "max": 4.3,
       "unit": "V"
+    },
+    "output_current": {
+      "min": -50,
+      "max": 50,
+      "unit": "mA"
     }
   },
   "operating_conditions": {
-    "tj_max": 150
+    "tj_max": 150,
+    "iout_max": 50
   },
+  "pin_count": 6,
   "packages": [
     "MicroPak",
     "SC-88A"
   ],
-  "pin_count": 6,
   "thermal": {
     "theta_ja": {
       "typ": 377,
@@ -40,6 +43,56 @@
       "unit": "mW"
     }
   },
+  "thermal_summary": {
+    "theta_ja": {
+      "typ": 377,
+      "unit": "°C/W"
+    },
+    "theta_ja_MicroPak": {
+      "typ": 154,
+      "unit": "°C/W"
+    },
+    "power_dissipation": {
+      "typ": 332,
+      "unit": "mW"
+    },
+    "power_dissipation_MicroPak": {
+      "typ": 812,
+      "unit": "mW"
+    }
+  },
+  "register_summary": {},
   "features": [],
+  "capability_summary": {},
+  "comparable_specs": {
+    "pin_count": 6,
+    "package_count": 2,
+    "vin_abs_max_v": 4.3,
+    "iout_max_a": 0.05,
+    "tj_max_c": 150,
+    "theta_ja_c_per_w": 377
+  },
+  "has_timing_data": false,
+  "has_power_sequence": false,
+  "source_contract": {
+    "source": "data/sch_review_export",
+    "source_file": "NC7SV126.json",
+    "source_schema": "device-knowledge/2.0",
+    "source_type": "normal_ic",
+    "public_export_first": true
+  },
+  "selection_boundary": {
+    "scope": "facts_only_selection_view",
+    "consumer_role": "external_selection_or_comparison_tool",
+    "non_goals": [
+      "ranking",
+      "recommendation",
+      "pricing",
+      "inventory",
+      "lifecycle_policy",
+      "project_specific_weighting"
+    ]
+  },
+  "extraction_date": "2026-05-19",
   "source_file": "NC7SV126.json"
 }

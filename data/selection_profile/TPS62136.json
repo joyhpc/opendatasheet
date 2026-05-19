@@ -9,61 +9,95 @@
       "min": 4.8,
       "typ": 5.6,
       "max": 6.5,
-      "unit": "A"
+      "unit": "A",
+      "parameter": "High-Side MOSFET Current Limit"
     },
     "quiescent_current": {
       "max": 35,
-      "unit": "µA"
-    },
-    "shutdown_current": {
-      "typ": 1,
-      "max": 8,
-      "unit": "µA"
+      "unit": "µA",
+      "parameter": "Operating Quiescent Current"
     },
     "switching_frequency": {
       "typ": 1,
-      "unit": "MHz"
+      "unit": "MHz",
+      "parameter": "PWM Switching Frequency"
     },
     "reference_voltage": {
       "typ": 0.7,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "Feedback Voltage"
     },
     "uvlo_threshold": {
       "min": 2.8,
       "typ": 2.9,
       "max": 3.0,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "Undervoltage Lockout Threshold (Rising)"
     },
     "thermal_shutdown": {
       "typ": 160,
-      "unit": "°C"
-    },
-    "enable_threshold": {
-      "min": 0.9,
-      "unit": "V"
-    },
-    "soft_start_time": {
-      "typ": 2.5,
-      "unit": "µA"
+      "unit": "°C",
+      "parameter": "Thermal Shutdown Temperature"
     },
     "input_voltage_abs_max": {
+      "min": -0.3,
       "max": 20,
       "unit": "V"
     }
   },
   "operating_conditions": {
+    "temp_min": -40,
+    "temp_max": 150,
+    "tj_max": 150,
     "iout_max": 6.5,
     "temp_range": [
       -40,
       150
     ],
-    "temp_unit": "C",
-    "tj_max": 150
+    "temp_unit": "C"
   },
+  "pin_count": 11,
   "packages": [
     "VQFN-11 (RGX)"
   ],
-  "pin_count": 11,
   "thermal": {},
-  "features": []
+  "thermal_summary": {},
+  "register_summary": {},
+  "features": [],
+  "capability_summary": {},
+  "comparable_specs": {
+    "pin_count": 11,
+    "package_count": 1,
+    "vin_abs_max_v": 20,
+    "iout_max_a": 6.5,
+    "iq_typ_ua": 35,
+    "switching_frequency_hz": 1000000,
+    "reference_voltage_v": 0.7,
+    "temp_min_c": -40,
+    "temp_max_c": 150,
+    "tj_max_c": 150
+  },
+  "has_timing_data": false,
+  "has_power_sequence": false,
+  "source_contract": {
+    "source": "data/sch_review_export",
+    "source_file": "TPS62136.json",
+    "source_schema": "device-knowledge/2.0",
+    "source_type": "normal_ic",
+    "public_export_first": true
+  },
+  "selection_boundary": {
+    "scope": "facts_only_selection_view",
+    "consumer_role": "external_selection_or_comparison_tool",
+    "non_goals": [
+      "ranking",
+      "recommendation",
+      "pricing",
+      "inventory",
+      "lifecycle_policy",
+      "project_specific_weighting"
+    ]
+  },
+  "extraction_date": "2026-05-19",
+  "source_file": "TPS62136.json"
 }

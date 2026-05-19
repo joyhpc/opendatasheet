@@ -8,21 +8,25 @@
     "input_voltage": {
       "min": 3,
       "max": 5.5,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "Power Supply Range"
     },
     "output_voltage": {
       "typ": 2.048,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "Output Voltage"
     },
     "quiescent_current": {
       "typ": 245,
       "max": 320,
-      "unit": "μA"
+      "unit": "μA",
+      "parameter": "Quiescent Current"
     },
     "dropout_voltage": {
       "typ": 5,
       "max": 200,
-      "unit": "mV"
+      "unit": "mV",
+      "parameter": "Dropout Voltage"
     },
     "input_voltage_abs_max": {
       "max": 6,
@@ -30,22 +34,63 @@
     }
   },
   "operating_conditions": {
+    "vin_min": 3,
+    "vin_max": 5.5,
     "vin_range": [
       3,
       5.5
-    ],
-    "vout_typ": 2.048
+    ]
   },
+  "pin_count": 3,
   "packages": [
     "SOT-23"
   ],
-  "pin_count": 3,
   "thermal": {
     "theta_ja": {
       "typ": 183.5,
       "unit": "°C/W"
     }
   },
+  "thermal_summary": {
+    "theta_ja": {
+      "typ": 183.5,
+      "unit": "°C/W"
+    }
+  },
+  "register_summary": {},
   "features": [],
+  "capability_summary": {},
+  "comparable_specs": {
+    "pin_count": 3,
+    "package_count": 1,
+    "vin_operating_min_v": 3,
+    "vin_operating_max_v": 5.5,
+    "vin_abs_max_v": 6,
+    "iq_typ_ua": 245,
+    "dropout_voltage_mv": 5,
+    "theta_ja_c_per_w": 183.5
+  },
+  "has_timing_data": false,
+  "has_power_sequence": false,
+  "source_contract": {
+    "source": "data/sch_review_export",
+    "source_file": "SGM4027A.json",
+    "source_schema": "device-knowledge/2.0",
+    "source_type": "normal_ic",
+    "public_export_first": true
+  },
+  "selection_boundary": {
+    "scope": "facts_only_selection_view",
+    "consumer_role": "external_selection_or_comparison_tool",
+    "non_goals": [
+      "ranking",
+      "recommendation",
+      "pricing",
+      "inventory",
+      "lifecycle_policy",
+      "project_specific_weighting"
+    ]
+  },
+  "extraction_date": "2026-05-19",
   "source_file": "SGM4027A.json"
 }

@@ -8,64 +8,66 @@
     "input_voltage": {
       "min": 5.0,
       "max": 32.0,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "Input operation voltage"
     },
     "output_current": {
       "typ": 6.0,
-      "unit": "A"
+      "unit": "A",
+      "parameter": "Switch Current Limit"
     },
     "quiescent_current": {
       "typ": 3.0,
       "max": 5.0,
-      "unit": "mA"
-    },
-    "shutdown_current": {
-      "typ": 60.0,
-      "max": 200.0,
-      "unit": "uA"
+      "unit": "mA",
+      "parameter": "Quiescent Supply Current"
     },
     "switching_frequency": {
       "min": 240.0,
       "typ": 300.0,
       "max": 360.0,
-      "unit": "Khz"
+      "unit": "Khz",
+      "parameter": "Oscillator Frequency"
     },
     "reference_voltage": {
       "min": 0.776,
       "typ": 0.8,
       "max": 0.824,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "Feedback Voltage"
     },
     "enable_threshold": {
       "typ": 1.4,
-      "unit": "V"
-    },
-    "efficiency": {
-      "typ": 90.0,
-      "unit": "%"
+      "unit": "V",
+      "parameter": "EN Pin Threshold High"
     },
     "input_voltage_abs_max": {
+      "min": -0.3,
       "max": 35.0,
       "unit": "V"
     }
   },
   "operating_conditions": {
+    "temp_min": -40.0,
+    "temp_max": 125.0,
+    "tj_max": 125.0,
+    "vin_min": 5.0,
+    "vin_max": 32.0,
+    "iout_max": 6.0,
     "vin_range": [
       5.0,
       32.0
     ],
-    "iout_max": 6.0,
     "temp_range": [
       -40.0,
       125.0
     ],
-    "temp_unit": "C",
-    "tj_max": 125.0
+    "temp_unit": "C"
   },
+  "pin_count": 6,
   "packages": [
     "TO252-5L"
   ],
-  "pin_count": 6,
   "thermal": {
     "power_dissipation": {
       "unit": "mW"
@@ -75,5 +77,54 @@
       "unit": "°C/W"
     }
   },
-  "features": []
+  "thermal_summary": {
+    "power_dissipation": {
+      "unit": "mW"
+    },
+    "theta_ja": {
+      "typ": 50.0,
+      "unit": "°C/W"
+    }
+  },
+  "register_summary": {},
+  "features": [],
+  "capability_summary": {},
+  "comparable_specs": {
+    "pin_count": 6,
+    "package_count": 1,
+    "vin_operating_min_v": 5.0,
+    "vin_operating_max_v": 32.0,
+    "vin_abs_max_v": 35.0,
+    "iout_max_a": 6.0,
+    "iq_typ_ua": 3000,
+    "switching_frequency_hz": 300000,
+    "reference_voltage_v": 0.8,
+    "temp_min_c": -40.0,
+    "temp_max_c": 125.0,
+    "tj_max_c": 125.0,
+    "theta_ja_c_per_w": 50.0
+  },
+  "has_timing_data": false,
+  "has_power_sequence": false,
+  "source_contract": {
+    "source": "data/sch_review_export",
+    "source_file": "XL4003.json",
+    "source_schema": "device-knowledge/2.0",
+    "source_type": "normal_ic",
+    "public_export_first": true
+  },
+  "selection_boundary": {
+    "scope": "facts_only_selection_view",
+    "consumer_role": "external_selection_or_comparison_tool",
+    "non_goals": [
+      "ranking",
+      "recommendation",
+      "pricing",
+      "inventory",
+      "lifecycle_policy",
+      "project_specific_weighting"
+    ]
+  },
+  "extraction_date": "2026-05-19",
+  "source_file": "XL4003.json"
 }

@@ -8,62 +8,95 @@
     "input_voltage": {
       "typ": -1.9,
       "max": -2.8,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "Minimum Input Voltage"
     },
     "output_voltage": {
       "min": -4.925,
       "typ": -5,
       "max": -5.075,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "Regulated Output Voltage"
     },
     "output_current": {
       "typ": 350,
-      "unit": "mA"
+      "unit": "mA",
+      "parameter": "Current Limit"
     },
     "quiescent_current": {
       "typ": 3,
       "max": 10,
-      "unit": "µA"
-    },
-    "shutdown_current": {
-      "min": -1,
-      "typ": 0.1,
-      "max": 1,
-      "unit": "µA"
+      "unit": "µA",
+      "parameter": "Quiescent Current in Shutdown"
     },
     "dropout_voltage": {
       "typ": 0.1,
       "max": 0.15,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "Dropout Voltage"
     },
     "input_voltage_abs_max": {
+      "min": -20,
       "max": 20,
       "unit": "V"
     }
   },
   "operating_conditions": {
-    "vin_range": [
-      null,
-      -2.8
-    ],
-    "vout_range": [
-      -4.925,
-      -5.075
-    ],
+    "temp_min": -40,
+    "temp_max": 125,
+    "tj_max": 125,
+    "vin_min": null,
+    "vin_max": -2.8,
     "iout_max": 350,
     "temp_range": [
       -40,
       125
     ],
-    "temp_unit": "C",
-    "tj_max": 125
+    "temp_unit": "C"
   },
+  "pin_count": 9,
   "packages": [
     "DFN-8",
     "ThinSOT-23-5"
   ],
-  "pin_count": 9,
   "thermal": {},
+  "thermal_summary": {},
+  "register_summary": {},
   "features": [],
+  "capability_summary": {},
+  "comparable_specs": {
+    "pin_count": 9,
+    "package_count": 2,
+    "vin_operating_max_v": -2.8,
+    "vin_abs_max_v": 20,
+    "iout_max_a": 0.35000000000000003,
+    "iq_typ_ua": 3,
+    "dropout_voltage_mv": 100,
+    "temp_min_c": -40,
+    "temp_max_c": 125,
+    "tj_max_c": 125
+  },
+  "has_timing_data": false,
+  "has_power_sequence": false,
+  "source_contract": {
+    "source": "data/sch_review_export",
+    "source_file": "LT1964.json",
+    "source_schema": "device-knowledge/2.0",
+    "source_type": "normal_ic",
+    "public_export_first": true
+  },
+  "selection_boundary": {
+    "scope": "facts_only_selection_view",
+    "consumer_role": "external_selection_or_comparison_tool",
+    "non_goals": [
+      "ranking",
+      "recommendation",
+      "pricing",
+      "inventory",
+      "lifecycle_policy",
+      "project_specific_weighting"
+    ]
+  },
+  "extraction_date": "2026-05-19",
   "source_file": "LT1964.json"
 }

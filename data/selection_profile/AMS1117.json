@@ -9,34 +9,21 @@
       "min": 1.478,
       "typ": 1.5,
       "max": 1.522,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "Output Voltage"
+    },
+    "dropout_voltage": {
+      "typ": 1.1,
+      "max": 1.3,
+      "unit": "V",
+      "parameter": "Dropout Voltage"
     },
     "reference_voltage": {
       "min": 1.232,
       "typ": 1.25,
       "max": 1.268,
-      "unit": "V"
-    },
-    "dropout_voltage": {
-      "typ": 1.1,
-      "max": 1.3,
-      "unit": "V"
-    },
-    "input_voltage": {
-      "typ": 1.1,
-      "max": 1.3,
-      "unit": "V"
-    },
-    "output_current": {
-      "min": 900,
-      "typ": 1100,
-      "max": 1500,
-      "unit": "mA"
-    },
-    "quiescent_current": {
-      "typ": 5,
-      "max": 11,
-      "unit": "mA"
+      "unit": "V",
+      "parameter": "Reference Voltage"
     },
     "input_voltage_abs_max": {
       "max": 15,
@@ -44,28 +31,21 @@
     }
   },
   "operating_conditions": {
-    "vin_range": [
-      null,
-      1.3
-    ],
-    "vout_range": [
-      1.478,
-      1.522
-    ],
-    "iout_max": 1500,
+    "temp_min": -40,
+    "temp_max": 125,
+    "tj_max": 125,
     "temp_range": [
       -40,
       125
     ],
-    "temp_unit": "C",
-    "tj_max": 125
+    "temp_unit": "C"
   },
+  "pin_count": 8,
   "packages": [
     "8L SOIC",
     "SOT-223",
     "TO-252"
   ],
-  "pin_count": 8,
   "thermal": {
     "theta_jc": {
       "max": 15,
@@ -84,6 +64,59 @@
       "unit": "°C/W"
     }
   },
+  "thermal_summary": {
+    "theta_jc": {
+      "max": 15,
+      "unit": "°C/W"
+    },
+    "theta_ja": {
+      "typ": 160,
+      "unit": "°C/W"
+    },
+    "theta_ja_Thermal_Resistance_TO_252_pack": {
+      "typ": 80,
+      "unit": "°C/W"
+    },
+    "theta_ja_Thermal_Resistance_SOT_223_pac": {
+      "typ": 90,
+      "unit": "°C/W"
+    }
+  },
+  "register_summary": {},
   "features": [],
+  "capability_summary": {},
+  "comparable_specs": {
+    "pin_count": 8,
+    "package_count": 3,
+    "vin_abs_max_v": 15,
+    "reference_voltage_v": 1.25,
+    "dropout_voltage_mv": 1100,
+    "temp_min_c": -40,
+    "temp_max_c": 125,
+    "tj_max_c": 125,
+    "theta_ja_c_per_w": 160
+  },
+  "has_timing_data": false,
+  "has_power_sequence": false,
+  "source_contract": {
+    "source": "data/sch_review_export",
+    "source_file": "AMS1117.json",
+    "source_schema": "device-knowledge/2.0",
+    "source_type": "normal_ic",
+    "public_export_first": true
+  },
+  "selection_boundary": {
+    "scope": "facts_only_selection_view",
+    "consumer_role": "external_selection_or_comparison_tool",
+    "non_goals": [
+      "ranking",
+      "recommendation",
+      "pricing",
+      "inventory",
+      "lifecycle_policy",
+      "project_specific_weighting"
+    ]
+  },
+  "extraction_date": "2026-05-19",
   "source_file": "AMS1117.json"
 }

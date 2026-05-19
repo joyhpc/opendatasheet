@@ -5,16 +5,8 @@
   "category": "Interface",
   "description": "Anything-to-LVPECL/LVDS Translators with Pin-Selectable Divide-by-Four",
   "key_specs": {
-    "switching_frequency": {
-      "min": 2.0,
-      "typ": 2.5,
-      "unit": "GHz"
-    },
-    "enable_threshold": {
-      "min": 2.0,
-      "unit": "V"
-    },
     "input_voltage_abs_max": {
+      "min": -0.3,
       "max": 4.1,
       "unit": "V"
     }
@@ -22,10 +14,10 @@
   "operating_conditions": {
     "tj_max": 150
   },
+  "pin_count": 8,
   "packages": [
     "8-pin μMAX"
   ],
-  "pin_count": 8,
   "thermal": {
     "power_dissipation": {
       "max": 470.6,
@@ -36,6 +28,47 @@
       "unit": "°C/W"
     }
   },
+  "thermal_summary": {
+    "power_dissipation": {
+      "max": 470.6,
+      "unit": "mW"
+    },
+    "theta_ja": {
+      "typ": 170,
+      "unit": "°C/W"
+    }
+  },
+  "register_summary": {},
   "features": [],
+  "capability_summary": {},
+  "comparable_specs": {
+    "pin_count": 8,
+    "package_count": 1,
+    "vin_abs_max_v": 4.1,
+    "tj_max_c": 150,
+    "theta_ja_c_per_w": 170
+  },
+  "has_timing_data": false,
+  "has_power_sequence": false,
+  "source_contract": {
+    "source": "data/sch_review_export",
+    "source_file": "MAX9377_MAX9378.json",
+    "source_schema": "device-knowledge/2.0",
+    "source_type": "normal_ic",
+    "public_export_first": true
+  },
+  "selection_boundary": {
+    "scope": "facts_only_selection_view",
+    "consumer_role": "external_selection_or_comparison_tool",
+    "non_goals": [
+      "ranking",
+      "recommendation",
+      "pricing",
+      "inventory",
+      "lifecycle_policy",
+      "project_specific_weighting"
+    ]
+  },
+  "extraction_date": "2026-05-19",
   "source_file": "MAX9377_MAX9378.json"
 }

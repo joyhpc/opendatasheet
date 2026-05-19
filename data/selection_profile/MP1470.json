@@ -8,67 +8,111 @@
     "output_current": {
       "min": 3.0,
       "typ": 3.7,
-      "unit": "A"
+      "unit": "A",
+      "parameter": "Current Limit"
     },
     "quiescent_current": {
       "typ": 0.83,
-      "unit": "mA"
+      "unit": "mA",
+      "parameter": "Supply Current (Quiescent)"
     },
     "switching_frequency": {
       "min": 400.0,
       "typ": 490.0,
       "max": 580.0,
-      "unit": "kHz"
+      "unit": "kHz",
+      "parameter": "Oscillator Frequency"
     },
     "reference_voltage": {
       "min": 776.0,
       "typ": 800.0,
       "max": 824.0,
-      "unit": "mV"
+      "unit": "mV",
+      "parameter": "Feedback Voltage"
     },
     "enable_threshold": {
       "min": 1.4,
       "typ": 1.5,
       "max": 1.6,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "EN Rising Threshold"
     },
     "uvlo_threshold": {
       "min": 3.85,
       "typ": 4.2,
       "max": 4.55,
-      "unit": "V"
-    },
-    "soft_start_time": {
-      "typ": 1.0,
-      "unit": "ms"
-    },
-    "thermal_shutdown": {
-      "typ": 150.0,
-      "unit": "°C"
+      "unit": "V",
+      "parameter": "VIN Under-Voltage Lockout Threshold—Rising"
     },
     "input_voltage_abs_max": {
+      "min": -0.3,
       "max": 17.0,
       "unit": "V"
     }
   },
   "operating_conditions": {
+    "temp_min": -40.0,
+    "temp_max": 125.0,
+    "tj_max": 125.0,
     "iout_max": 3.7,
     "temp_range": [
       -40.0,
       125.0
     ],
-    "temp_unit": "C",
-    "tj_max": 125.0
+    "temp_unit": "C"
   },
+  "pin_count": 6,
   "packages": [
     "TSOT-23-6"
   ],
-  "pin_count": 6,
   "thermal": {
     "power_dissipation": {
       "max": 1.25,
       "unit": "W"
     }
   },
-  "features": []
+  "thermal_summary": {
+    "power_dissipation": {
+      "max": 1.25,
+      "unit": "W"
+    }
+  },
+  "register_summary": {},
+  "features": [],
+  "capability_summary": {},
+  "comparable_specs": {
+    "pin_count": 6,
+    "package_count": 1,
+    "vin_abs_max_v": 17.0,
+    "iout_max_a": 3.7,
+    "iq_typ_ua": 830,
+    "switching_frequency_hz": 490000,
+    "reference_voltage_v": 0.8,
+    "temp_min_c": -40.0,
+    "temp_max_c": 125.0,
+    "tj_max_c": 125.0
+  },
+  "has_timing_data": false,
+  "has_power_sequence": false,
+  "source_contract": {
+    "source": "data/sch_review_export",
+    "source_file": "MP1470.json",
+    "source_schema": "device-knowledge/2.0",
+    "source_type": "normal_ic",
+    "public_export_first": true
+  },
+  "selection_boundary": {
+    "scope": "facts_only_selection_view",
+    "consumer_role": "external_selection_or_comparison_tool",
+    "non_goals": [
+      "ranking",
+      "recommendation",
+      "pricing",
+      "inventory",
+      "lifecycle_policy",
+      "project_specific_weighting"
+    ]
+  },
+  "extraction_date": "2026-05-19",
+  "source_file": "MP1470.json"
 }

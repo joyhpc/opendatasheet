@@ -8,49 +8,85 @@
     "input_voltage": {
       "min": 3,
       "max": 16,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "Input voltage range"
     },
     "output_voltage": {
       "min": 0.6,
       "max": 7,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "Output voltage range"
     },
     "output_current": {
       "max": 4,
-      "unit": "A"
+      "unit": "A",
+      "parameter": "Continuous output current"
     },
     "quiescent_current": {
       "typ": 120,
-      "unit": "µA"
+      "unit": "µA",
+      "parameter": "Quiescent current"
     },
     "switching_frequency": {
       "typ": 1.2,
-      "unit": "MHz"
+      "unit": "MHz",
+      "parameter": "Switching frequency"
     },
     "reference_voltage": {
       "typ": 0.6,
-      "unit": "V"
-    },
-    "soft_start_time": {
-      "typ": 1.39,
-      "unit": "ms"
+      "unit": "V",
+      "parameter": "Reference voltage"
     }
   },
   "operating_conditions": {
+    "vin_min": 3,
+    "vin_max": 16,
+    "iout_max": 4,
     "vin_range": [
       3,
       16
-    ],
-    "vout_range": [
-      0.6,
-      7
-    ],
-    "iout_max": 4
+    ]
   },
+  "pin_count": 6,
   "packages": [
     "SOT-563"
   ],
-  "pin_count": 6,
   "thermal": {},
-  "features": []
+  "thermal_summary": {},
+  "register_summary": {},
+  "features": [],
+  "capability_summary": {},
+  "comparable_specs": {
+    "pin_count": 6,
+    "package_count": 1,
+    "vin_operating_min_v": 3,
+    "vin_operating_max_v": 16,
+    "iout_max_a": 4,
+    "iq_typ_ua": 120,
+    "switching_frequency_hz": 1200000,
+    "reference_voltage_v": 0.6
+  },
+  "has_timing_data": false,
+  "has_power_sequence": false,
+  "source_contract": {
+    "source": "data/sch_review_export",
+    "source_file": "TPS564242__TPS564247.json",
+    "source_schema": "device-knowledge/2.0",
+    "source_type": "normal_ic",
+    "public_export_first": true
+  },
+  "selection_boundary": {
+    "scope": "facts_only_selection_view",
+    "consumer_role": "external_selection_or_comparison_tool",
+    "non_goals": [
+      "ranking",
+      "recommendation",
+      "pricing",
+      "inventory",
+      "lifecycle_policy",
+      "project_specific_weighting"
+    ]
+  },
+  "extraction_date": "2026-05-19",
+  "source_file": "TPS564242__TPS564247.json"
 }

@@ -9,49 +9,63 @@
       "min": 2.042,
       "typ": 2.048,
       "max": 2.054,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "Output Voltage"
     },
     "output_current": {
       "min": -1,
-      "unit": "mA"
+      "unit": "mA",
+      "parameter": "Output Current Sinking"
     },
     "quiescent_current": {
       "typ": 150,
       "max": 190,
-      "unit": "µA"
+      "unit": "µA",
+      "parameter": "Quiescent Current"
     },
     "dropout_voltage": {
       "min": 300,
-      "unit": "mV"
-    },
-    "line_regulation": {
-      "max": 0.105,
-      "unit": "mV/V"
-    },
-    "input_voltage": {
-      "min": 300,
-      "unit": "mV"
-    },
-    "input_voltage_abs_max": {
-      "max": 18,
-      "unit": "V"
+      "unit": "mV",
+      "parameter": "Dropout Voltage"
     }
   },
-  "operating_conditions": {
-    "vin_range": [
-      300,
-      null
-    ],
-    "vout_range": [
-      2.042,
-      2.054
-    ]
-  },
+  "operating_conditions": {},
+  "pin_count": 5,
   "packages": [
     "5-Lead TSOT"
   ],
-  "pin_count": 5,
   "thermal": {},
+  "thermal_summary": {},
+  "register_summary": {},
   "features": [],
+  "capability_summary": {},
+  "comparable_specs": {
+    "pin_count": 5,
+    "package_count": 1,
+    "iq_typ_ua": 150,
+    "dropout_voltage_mv": 300
+  },
+  "has_timing_data": false,
+  "has_power_sequence": false,
+  "source_contract": {
+    "source": "data/sch_review_export",
+    "source_file": "ADR360.json",
+    "source_schema": "device-knowledge/2.0",
+    "source_type": "normal_ic",
+    "public_export_first": true
+  },
+  "selection_boundary": {
+    "scope": "facts_only_selection_view",
+    "consumer_role": "external_selection_or_comparison_tool",
+    "non_goals": [
+      "ranking",
+      "recommendation",
+      "pricing",
+      "inventory",
+      "lifecycle_policy",
+      "project_specific_weighting"
+    ]
+  },
+  "extraction_date": "2026-05-19",
   "source_file": "ADR360.json"
 }

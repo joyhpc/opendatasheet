@@ -9,40 +9,65 @@
       "min": 450,
       "typ": 581,
       "max": 720,
-      "unit": "kHz"
-    },
-    "enable_threshold": {
-      "min": 1.15,
-      "typ": 1.25,
-      "max": 1.36,
-      "unit": "V"
-    },
-    "uvlo_threshold": {
-      "typ": 2.5,
-      "unit": "V"
-    },
-    "thermal_shutdown": {
-      "typ": 182,
-      "unit": "°C"
+      "unit": "kHz",
+      "parameter": "Switching frequency"
     },
     "input_voltage_abs_max": {
+      "min": -0.3,
       "max": 47,
       "unit": "V"
     }
   },
   "operating_conditions": {
+    "temp_min": -40,
+    "temp_max": 150,
+    "tj_max": 150,
     "temp_range": [
       -40,
       150
     ],
-    "temp_unit": "C",
-    "tj_max": 150
+    "temp_unit": "C"
   },
+  "pin_count": 11,
   "packages": [
     "MSOP-PowerPAD (10)",
     "VSON (10)"
   ],
-  "pin_count": 11,
   "thermal": {},
-  "features": []
+  "thermal_summary": {},
+  "register_summary": {},
+  "features": [],
+  "capability_summary": {},
+  "comparable_specs": {
+    "pin_count": 11,
+    "package_count": 2,
+    "vin_abs_max_v": 47,
+    "switching_frequency_hz": 581000,
+    "temp_min_c": -40,
+    "temp_max_c": 150,
+    "tj_max_c": 150
+  },
+  "has_timing_data": false,
+  "has_power_sequence": false,
+  "source_contract": {
+    "source": "data/sch_review_export",
+    "source_file": "TPS57140-Q1.json",
+    "source_schema": "device-knowledge/2.0",
+    "source_type": "normal_ic",
+    "public_export_first": true
+  },
+  "selection_boundary": {
+    "scope": "facts_only_selection_view",
+    "consumer_role": "external_selection_or_comparison_tool",
+    "non_goals": [
+      "ranking",
+      "recommendation",
+      "pricing",
+      "inventory",
+      "lifecycle_policy",
+      "project_specific_weighting"
+    ]
+  },
+  "extraction_date": "2026-05-19",
+  "source_file": "TPS57140-Q1.json"
 }

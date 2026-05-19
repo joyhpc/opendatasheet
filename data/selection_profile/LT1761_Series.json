@@ -8,54 +8,92 @@
     "input_voltage": {
       "typ": 1.8,
       "max": 2.3,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "Minimum Input Voltage"
     },
     "output_voltage": {
       "min": 1.185,
       "typ": 1.2,
       "max": 1.215,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "Regulated Output Voltage"
     },
     "output_current": {
       "min": 110,
-      "unit": "mA"
+      "unit": "mA",
+      "parameter": "Current Limit"
     },
     "quiescent_current": {
       "typ": 2.2,
       "max": 4,
-      "unit": "mA"
+      "unit": "mA",
+      "parameter": "GND Pin Current"
     },
     "dropout_voltage": {
       "typ": 0.3,
       "max": 0.35,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "Dropout Voltage"
     },
     "input_voltage_abs_max": {
+      "min": -20,
       "max": 20,
       "unit": "V"
     }
   },
   "operating_conditions": {
-    "vin_range": [
-      null,
-      2.3
-    ],
-    "vout_range": [
-      1.185,
-      1.215
-    ],
+    "temp_min": -55,
+    "temp_max": 125,
+    "tj_max": 125,
+    "vin_min": null,
+    "vin_max": 2.3,
     "temp_range": [
       -55,
       125
     ],
-    "temp_unit": "C",
-    "tj_max": 125
+    "temp_unit": "C"
   },
+  "pin_count": 5,
   "packages": [
     "TSOT-23-5"
   ],
-  "pin_count": 5,
   "thermal": {},
+  "thermal_summary": {},
+  "register_summary": {},
   "features": [],
+  "capability_summary": {},
+  "comparable_specs": {
+    "pin_count": 5,
+    "package_count": 1,
+    "vin_operating_max_v": 2.3,
+    "vin_abs_max_v": 20,
+    "iq_typ_ua": 2200,
+    "dropout_voltage_mv": 300,
+    "temp_min_c": -55,
+    "temp_max_c": 125,
+    "tj_max_c": 125
+  },
+  "has_timing_data": false,
+  "has_power_sequence": false,
+  "source_contract": {
+    "source": "data/sch_review_export",
+    "source_file": "LT1761_Series.json",
+    "source_schema": "device-knowledge/2.0",
+    "source_type": "normal_ic",
+    "public_export_first": true
+  },
+  "selection_boundary": {
+    "scope": "facts_only_selection_view",
+    "consumer_role": "external_selection_or_comparison_tool",
+    "non_goals": [
+      "ranking",
+      "recommendation",
+      "pricing",
+      "inventory",
+      "lifecycle_policy",
+      "project_specific_weighting"
+    ]
+  },
+  "extraction_date": "2026-05-19",
   "source_file": "LT1761_Series.json"
 }

@@ -8,62 +8,57 @@
     "input_voltage": {
       "min": 3.8,
       "max": 17,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "Input Voltage"
     },
     "output_current": {
       "min": 9.775,
       "typ": 11.5,
       "max": 13.225,
-      "unit": "A"
-    },
-    "shutdown_current": {
-      "typ": 7,
-      "unit": "µA"
+      "unit": "A",
+      "parameter": "Current Limit (Low side sourcing)"
     },
     "reference_voltage": {
       "min": 598,
       "typ": 600,
       "max": 602,
-      "unit": "mV"
+      "unit": "mV",
+      "parameter": "FB voltage"
     },
     "enable_threshold": {
       "min": 1.175,
       "typ": 1.225,
       "max": 1.3,
-      "unit": "V"
-    },
-    "power_good_threshold": {
-      "typ": 84,
-      "unit": "%"
-    },
-    "soft_start_time": {
-      "min": 4.9,
-      "typ": 6,
-      "max": 7.1,
-      "unit": "µA"
+      "unit": "V",
+      "parameter": "EN H-level threshold voltage"
     },
     "input_voltage_abs_max": {
+      "min": -0.3,
       "max": 20,
       "unit": "V"
     }
   },
   "operating_conditions": {
+    "temp_min": -40,
+    "temp_max": 150,
+    "tj_max": 150,
+    "vin_min": 3.8,
+    "vin_max": 17,
+    "iout_max": 13.225,
     "vin_range": [
       3.8,
       17
     ],
-    "iout_max": 13.225,
     "temp_range": [
       -40,
       150
     ],
-    "temp_unit": "C",
-    "tj_max": 150
+    "temp_unit": "C"
   },
+  "pin_count": 18,
   "packages": [
     "VQFN-18"
   ],
-  "pin_count": 18,
   "thermal": {
     "theta_ja": {
       "typ": 29.5,
@@ -90,5 +85,69 @@
       "unit": "°C/W"
     }
   },
-  "features": []
+  "thermal_summary": {
+    "theta_ja": {
+      "typ": 29.5,
+      "unit": "°C/W"
+    },
+    "theta_jc_top": {
+      "typ": 17.0,
+      "unit": "°C/W"
+    },
+    "theta_jb": {
+      "typ": 8.6,
+      "unit": "°C/W"
+    },
+    "psi_jt": {
+      "typ": 0.4,
+      "unit": "°C/W"
+    },
+    "psi_jb": {
+      "typ": 8.6,
+      "unit": "°C/W"
+    },
+    "theta_jc_bottom": {
+      "typ": 0.5,
+      "unit": "°C/W"
+    }
+  },
+  "register_summary": {},
+  "features": [],
+  "capability_summary": {},
+  "comparable_specs": {
+    "pin_count": 18,
+    "package_count": 1,
+    "vin_operating_min_v": 3.8,
+    "vin_operating_max_v": 17,
+    "vin_abs_max_v": 20,
+    "iout_max_a": 13.225,
+    "reference_voltage_v": 0.6,
+    "temp_min_c": -40,
+    "temp_max_c": 150,
+    "tj_max_c": 150,
+    "theta_ja_c_per_w": 29.5
+  },
+  "has_timing_data": false,
+  "has_power_sequence": false,
+  "source_contract": {
+    "source": "data/sch_review_export",
+    "source_file": "TPS56C215.json",
+    "source_schema": "device-knowledge/2.0",
+    "source_type": "normal_ic",
+    "public_export_first": true
+  },
+  "selection_boundary": {
+    "scope": "facts_only_selection_view",
+    "consumer_role": "external_selection_or_comparison_tool",
+    "non_goals": [
+      "ranking",
+      "recommendation",
+      "pricing",
+      "inventory",
+      "lifecycle_policy",
+      "project_specific_weighting"
+    ]
+  },
+  "extraction_date": "2026-05-19",
+  "source_file": "TPS56C215.json"
 }

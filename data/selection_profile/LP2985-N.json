@@ -7,50 +7,62 @@
   "key_specs": {
     "output_current": {
       "typ": 350,
-      "unit": "mA"
+      "unit": "mA",
+      "parameter": "Peak output current"
     },
     "quiescent_current": {
       "typ": 65,
       "max": 95,
-      "unit": "μA"
+      "unit": "μA",
+      "parameter": "Ground pin current"
     },
     "dropout_voltage": {
       "typ": 1,
       "max": 3,
-      "unit": "mV"
-    },
-    "line_regulation": {
-      "typ": 0.007,
-      "max": 0.014,
-      "unit": "%/V"
-    },
-    "output_voltage_accuracy": {
-      "min": -1,
-      "max": 1,
-      "unit": "%VNOM"
-    },
-    "input_voltage": {
-      "typ": 1,
-      "max": 3,
-      "unit": "mV"
-    },
-    "input_voltage_abs_max": {
-      "max": 16,
-      "unit": "V"
+      "unit": "mV",
+      "parameter": "Dropout voltage"
     }
   },
   "operating_conditions": {
-    "vin_range": [
-      null,
-      3
-    ],
     "iout_max": 350
   },
+  "pin_count": 5,
   "packages": [
     "SOT-23-5"
   ],
-  "pin_count": 5,
   "thermal": {},
+  "thermal_summary": {},
+  "register_summary": {},
   "features": [],
+  "capability_summary": {},
+  "comparable_specs": {
+    "pin_count": 5,
+    "package_count": 1,
+    "iout_max_a": 0.35000000000000003,
+    "iq_typ_ua": 65,
+    "dropout_voltage_mv": 1
+  },
+  "has_timing_data": false,
+  "has_power_sequence": false,
+  "source_contract": {
+    "source": "data/sch_review_export",
+    "source_file": "LP2985-N.json",
+    "source_schema": "device-knowledge/2.0",
+    "source_type": "normal_ic",
+    "public_export_first": true
+  },
+  "selection_boundary": {
+    "scope": "facts_only_selection_view",
+    "consumer_role": "external_selection_or_comparison_tool",
+    "non_goals": [
+      "ranking",
+      "recommendation",
+      "pricing",
+      "inventory",
+      "lifecycle_policy",
+      "project_specific_weighting"
+    ]
+  },
+  "extraction_date": "2026-05-19",
   "source_file": "LP2985-N.json"
 }

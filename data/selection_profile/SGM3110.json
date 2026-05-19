@@ -8,56 +8,46 @@
     "input_voltage": {
       "min": 2.7,
       "max": 5.0,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "Input Voltage Range"
     },
     "output_voltage": {
       "min": 4.8,
       "typ": 5.0,
       "max": 5.2,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "Output Voltage"
     },
     "quiescent_current": {
       "typ": 60,
       "max": 68,
-      "unit": "µA"
-    },
-    "shutdown_current": {
-      "typ": 0.2,
-      "max": 1,
-      "unit": "µA"
+      "unit": "µA",
+      "parameter": "Quiescent Current"
     },
     "switching_frequency": {
       "typ": 750,
-      "unit": "kHz"
-    },
-    "efficiency": {
-      "typ": 91,
-      "unit": "%"
-    },
-    "enable_threshold": {
-      "min": 1.4,
-      "unit": "V"
+      "unit": "kHz",
+      "parameter": "Frequency"
     },
     "input_voltage_abs_max": {
+      "min": -0.3,
       "max": 6,
       "unit": "V"
     }
   },
   "operating_conditions": {
+    "tj_max": 150,
+    "vin_min": 2.7,
+    "vin_max": 5.0,
     "vin_range": [
       2.7,
       5.0
-    ],
-    "vout_range": [
-      4.8,
-      5.2
-    ],
-    "tj_max": 150
+    ]
   },
+  "pin_count": 6,
   "packages": [
     "SOT-23-6"
   ],
-  "pin_count": 6,
   "thermal": {
     "power_dissipation": {
       "max": 0.34,
@@ -68,6 +58,51 @@
       "unit": "°C/W"
     }
   },
+  "thermal_summary": {
+    "power_dissipation": {
+      "max": 0.34,
+      "unit": "W"
+    },
+    "theta_ja": {
+      "typ": 250,
+      "unit": "°C/W"
+    }
+  },
+  "register_summary": {},
   "features": [],
+  "capability_summary": {},
+  "comparable_specs": {
+    "pin_count": 6,
+    "package_count": 1,
+    "vin_operating_min_v": 2.7,
+    "vin_operating_max_v": 5.0,
+    "vin_abs_max_v": 6,
+    "iq_typ_ua": 60,
+    "switching_frequency_hz": 750000,
+    "tj_max_c": 150,
+    "theta_ja_c_per_w": 250
+  },
+  "has_timing_data": false,
+  "has_power_sequence": false,
+  "source_contract": {
+    "source": "data/sch_review_export",
+    "source_file": "SGM3110.json",
+    "source_schema": "device-knowledge/2.0",
+    "source_type": "normal_ic",
+    "public_export_first": true
+  },
+  "selection_boundary": {
+    "scope": "facts_only_selection_view",
+    "consumer_role": "external_selection_or_comparison_tool",
+    "non_goals": [
+      "ranking",
+      "recommendation",
+      "pricing",
+      "inventory",
+      "lifecycle_policy",
+      "project_specific_weighting"
+    ]
+  },
+  "extraction_date": "2026-05-19",
   "source_file": "SGM3110.json"
 }

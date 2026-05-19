@@ -8,51 +8,87 @@
     "input_voltage": {
       "min": 4.5,
       "max": 72.0,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "Input Voltage"
     },
     "output_voltage": {
       "min": 0.8,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "Output Voltage"
     },
     "output_current": {
       "min": 0.0,
       "max": 2.0,
-      "unit": "A"
+      "unit": "A",
+      "parameter": "Output Current"
     },
     "quiescent_current": {
       "max": 200.0,
-      "unit": "µA"
+      "unit": "µA",
+      "parameter": "Quiescent Current"
     },
     "switching_frequency": {
       "min": 200.0,
       "max": 800.0,
-      "unit": "kHz"
-    },
-    "soft_start_time": {
-      "typ": 0.5,
-      "unit": "ms"
+      "unit": "kHz",
+      "parameter": "Programmable Switching Frequency"
     },
     "input_voltage_abs_max": {
+      "min": -0.3,
       "max": 76.0,
       "unit": "V"
     }
   },
   "operating_conditions": {
+    "vin_min": 4.5,
+    "vin_max": 72.0,
+    "iout_max": 2.0,
     "vin_range": [
       4.5,
       72.0
-    ],
-    "vout_range": [
-      0.8,
-      null
-    ],
-    "iout_max": 2.0
+    ]
   },
+  "pin_count": 20,
   "packages": [
     "HTSSOP-16",
     "QFN-20"
   ],
-  "pin_count": 20,
   "thermal": {},
-  "features": []
+  "thermal_summary": {},
+  "register_summary": {},
+  "features": [],
+  "capability_summary": {},
+  "comparable_specs": {
+    "pin_count": 20,
+    "package_count": 2,
+    "vin_operating_min_v": 4.5,
+    "vin_operating_max_v": 72.0,
+    "vin_abs_max_v": 76.0,
+    "iout_max_a": 2.0,
+    "iq_typ_ua": 200.0,
+    "switching_frequency_hz": 800000
+  },
+  "has_timing_data": false,
+  "has_power_sequence": false,
+  "source_contract": {
+    "source": "data/sch_review_export",
+    "source_file": "RAA211820.json",
+    "source_schema": "device-knowledge/2.0",
+    "source_type": "normal_ic",
+    "public_export_first": true
+  },
+  "selection_boundary": {
+    "scope": "facts_only_selection_view",
+    "consumer_role": "external_selection_or_comparison_tool",
+    "non_goals": [
+      "ranking",
+      "recommendation",
+      "pricing",
+      "inventory",
+      "lifecycle_policy",
+      "project_specific_weighting"
+    ]
+  },
+  "extraction_date": "2026-05-19",
+  "source_file": "RAA211820.json"
 }

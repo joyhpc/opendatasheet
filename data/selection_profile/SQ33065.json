@@ -8,39 +8,42 @@
     "input_voltage": {
       "min": 6.0,
       "max": 75.0,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "VIN Voltage Range"
     },
     "quiescent_current": {
       "typ": 1.0,
-      "unit": "mA"
-    },
-    "shutdown_current": {
-      "typ": 10.0,
-      "unit": "μA"
+      "unit": "mA",
+      "parameter": "Operating Input Current, not Switching"
     },
     "dropout_voltage": {
       "typ": 0.25,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "VIN to VCC Dropout Voltage"
     },
     "uvlo_threshold": {
       "typ": 4.75,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "VCC UVLO Threshold"
     },
     "thermal_shutdown": {
       "typ": 160.0,
-      "unit": "°C"
+      "unit": "°C",
+      "parameter": "Thermal Shutdown Threshold"
     }
   },
   "operating_conditions": {
+    "vin_min": 6.0,
+    "vin_max": 75.0,
     "vin_range": [
       6.0,
       75.0
     ]
   },
+  "pin_count": 21,
   "packages": [
     "QFN-20"
   ],
-  "pin_count": 21,
   "thermal": {
     "power_dissipation": {
       "max": 3.3,
@@ -55,5 +58,53 @@
       "unit": "°C/W"
     }
   },
-  "features": []
+  "thermal_summary": {
+    "power_dissipation": {
+      "max": 3.3,
+      "unit": "W"
+    },
+    "theta_ja": {
+      "typ": 38.0,
+      "unit": "°C/W"
+    },
+    "theta_jc_top": {
+      "typ": 21.0,
+      "unit": "°C/W"
+    }
+  },
+  "register_summary": {},
+  "features": [],
+  "capability_summary": {},
+  "comparable_specs": {
+    "pin_count": 21,
+    "package_count": 1,
+    "vin_operating_min_v": 6.0,
+    "vin_operating_max_v": 75.0,
+    "iq_typ_ua": 1000,
+    "dropout_voltage_mv": 250,
+    "theta_ja_c_per_w": 38.0
+  },
+  "has_timing_data": false,
+  "has_power_sequence": false,
+  "source_contract": {
+    "source": "data/sch_review_export",
+    "source_file": "SQ33065.json",
+    "source_schema": "device-knowledge/2.0",
+    "source_type": "normal_ic",
+    "public_export_first": true
+  },
+  "selection_boundary": {
+    "scope": "facts_only_selection_view",
+    "consumer_role": "external_selection_or_comparison_tool",
+    "non_goals": [
+      "ranking",
+      "recommendation",
+      "pricing",
+      "inventory",
+      "lifecycle_policy",
+      "project_specific_weighting"
+    ]
+  },
+  "extraction_date": "2026-05-19",
+  "source_file": "SQ33065.json"
 }

@@ -8,77 +8,101 @@
     "input_voltage": {
       "min": 1.4,
       "max": 6.5,
-      "unit": "V"
-    },
-    "output_voltage": {
-      "unit": "V"
+      "unit": "V",
+      "parameter": "Input supply voltage range"
     },
     "output_current": {
       "min": 2.3,
       "typ": 2.6,
       "max": 2.9,
-      "unit": "A"
+      "unit": "A",
+      "parameter": "Output current limit"
     },
     "quiescent_current": {
       "typ": 2.1,
       "max": 3.5,
-      "unit": "mA"
-    },
-    "shutdown_current": {
-      "typ": 0.1,
-      "max": 15,
-      "unit": "µA"
-    },
-    "reference_voltage": {
-      "typ": 0.8,
-      "unit": "V"
+      "unit": "mA",
+      "parameter": "GND pin current"
     },
     "dropout_voltage": {
       "max": 400,
-      "unit": "mV"
+      "unit": "mV",
+      "parameter": "Dropout voltage"
+    },
+    "reference_voltage": {
+      "typ": 0.8,
+      "unit": "V",
+      "parameter": "Reference voltage"
     },
     "enable_threshold": {
       "min": 0,
       "max": 0.4,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "EN pin low-level input voltage"
     },
     "uvlo_threshold": {
       "typ": 1.31,
       "max": 1.39,
-      "unit": "V"
-    },
-    "line_regulation": {
-      "typ": 0.003,
-      "unit": "%/V"
-    },
-    "output_voltage_accuracy": {
-      "min": -1.0,
-      "max": 1.0,
-      "unit": "%"
+      "unit": "V",
+      "parameter": "Input supply UVLO"
     },
     "thermal_shutdown": {
       "typ": 160,
-      "unit": "°C"
-    },
-    "soft_start_time": {
-      "min": -0.2,
-      "max": 0.2,
-      "unit": "µA"
+      "unit": "°C",
+      "parameter": "Thermal shutdown temperature"
     }
   },
   "operating_conditions": {
+    "tj_max": 150,
+    "vin_min": 1.4,
+    "vin_max": 6.5,
+    "iout_max": 2.9,
     "vin_range": [
       1.4,
       6.5
-    ],
-    "iout_max": 2.9,
-    "tj_max": 150
+    ]
   },
+  "pin_count": 11,
   "packages": [
     "WSON (10)"
   ],
-  "pin_count": 11,
   "thermal": {},
+  "thermal_summary": {},
+  "register_summary": {},
   "features": [],
+  "capability_summary": {},
+  "comparable_specs": {
+    "pin_count": 11,
+    "package_count": 1,
+    "vin_operating_min_v": 1.4,
+    "vin_operating_max_v": 6.5,
+    "iout_max_a": 2.9,
+    "iq_typ_ua": 2100,
+    "reference_voltage_v": 0.8,
+    "dropout_voltage_mv": 400,
+    "tj_max_c": 150
+  },
+  "has_timing_data": false,
+  "has_power_sequence": false,
+  "source_contract": {
+    "source": "data/sch_review_export",
+    "source_file": "TPS7A92.json",
+    "source_schema": "device-knowledge/2.0",
+    "source_type": "normal_ic",
+    "public_export_first": true
+  },
+  "selection_boundary": {
+    "scope": "facts_only_selection_view",
+    "consumer_role": "external_selection_or_comparison_tool",
+    "non_goals": [
+      "ranking",
+      "recommendation",
+      "pricing",
+      "inventory",
+      "lifecycle_policy",
+      "project_specific_weighting"
+    ]
+  },
+  "extraction_date": "2026-05-19",
   "source_file": "TPS7A92.json"
 }

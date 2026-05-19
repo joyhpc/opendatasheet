@@ -9,50 +9,80 @@
       "min": 3.4,
       "typ": 3.6,
       "max": 3.8,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "Output voltage while clamping"
     },
     "output_current": {
       "min": 3.87,
       "typ": 4.17,
       "max": 4.42,
-      "unit": "A"
+      "unit": "A",
+      "parameter": "OUT Current limit (RILM = 487 Ω)"
     },
     "quiescent_current": {
       "typ": 175,
       "max": 250,
-      "unit": "µA"
-    },
-    "shutdown_current": {
-      "typ": 0.04,
-      "unit": "µA"
+      "unit": "µA",
+      "parameter": "IN quiescent current"
     },
     "uvlo_threshold": {
       "min": 1.13,
       "typ": 1.2,
       "max": 1.27,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "Undervoltage lockout threshold (Rising)"
     },
     "thermal_shutdown": {
       "typ": 157,
-      "unit": "°C"
+      "unit": "°C",
+      "parameter": "Thermal shutdown"
     },
     "input_voltage_abs_max": {
+      "min": -0.3,
       "max": 20,
       "unit": "V"
     }
   },
   "operating_conditions": {
-    "vout_range": [
-      3.4,
-      3.8
-    ],
     "iout_max": 4.42
   },
+  "pin_count": 9,
   "packages": [
     "WSON-8"
   ],
-  "pin_count": 9,
   "thermal": {},
+  "thermal_summary": {},
+  "register_summary": {},
   "features": [],
+  "capability_summary": {},
+  "comparable_specs": {
+    "pin_count": 9,
+    "package_count": 1,
+    "vin_abs_max_v": 20,
+    "iout_max_a": 4.42,
+    "iq_typ_ua": 175
+  },
+  "has_timing_data": false,
+  "has_power_sequence": false,
+  "source_contract": {
+    "source": "data/sch_review_export",
+    "source_file": "TPS2595xx.json",
+    "source_schema": "device-knowledge/2.0",
+    "source_type": "normal_ic",
+    "public_export_first": true
+  },
+  "selection_boundary": {
+    "scope": "facts_only_selection_view",
+    "consumer_role": "external_selection_or_comparison_tool",
+    "non_goals": [
+      "ranking",
+      "recommendation",
+      "pricing",
+      "inventory",
+      "lifecycle_policy",
+      "project_specific_weighting"
+    ]
+  },
+  "extraction_date": "2026-05-19",
   "source_file": "TPS2595xx.json"
 }

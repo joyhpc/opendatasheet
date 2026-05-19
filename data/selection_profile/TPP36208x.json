@@ -8,69 +8,78 @@
     "input_voltage": {
       "min": 4.5,
       "max": 36,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "Supply Voltage Range"
     },
     "output_current": {
       "min": 2.5,
       "typ": 3.2,
       "max": 3.9,
-      "unit": "A"
+      "unit": "A",
+      "parameter": "High-side Current Limit"
     },
     "quiescent_current": {
       "typ": 70,
-      "unit": "µA"
+      "unit": "µA",
+      "parameter": "Operating Supply Current"
     },
     "switching_frequency": {
       "typ": 2.2,
-      "unit": "MHz"
+      "unit": "MHz",
+      "parameter": "Switching Frequency"
     },
     "reference_voltage": {
       "min": 588,
       "typ": 600,
       "max": 612,
-      "unit": "mV"
+      "unit": "mV",
+      "parameter": "VFB Feedback Voltage"
     },
     "enable_threshold": {
       "typ": 1.28,
       "max": 1.35,
-      "unit": "V"
+      "unit": "V",
+      "parameter": "EN Input Rising Threshold"
     },
     "uvlo_threshold": {
       "min": 3.9,
       "typ": 4.3,
       "max": 4.5,
-      "unit": "V"
-    },
-    "soft_start_time": {
-      "typ": 2,
-      "unit": "ms"
+      "unit": "V",
+      "parameter": "UVLO Rising Threshold"
     },
     "thermal_shutdown": {
       "typ": 160,
-      "unit": "°C"
+      "unit": "°C",
+      "parameter": "Thermal Shut Down Temperature"
     },
     "input_voltage_abs_max": {
+      "min": -0.3,
       "max": 42,
       "unit": "V"
     }
   },
   "operating_conditions": {
+    "temp_min": -40,
+    "temp_max": 125,
+    "tj_max": 150,
+    "vin_min": 4.5,
+    "vin_max": 36,
+    "iout_max": 3.9,
     "vin_range": [
       4.5,
       36
     ],
-    "iout_max": 3.9,
     "temp_range": [
       -40,
       125
     ],
-    "temp_unit": "C",
-    "tj_max": 150
+    "temp_unit": "C"
   },
+  "pin_count": 6,
   "packages": [
     "TSOT23-6"
   ],
-  "pin_count": 6,
   "thermal": {
     "theta_ja": {
       "typ": 100,
@@ -81,5 +90,55 @@
       "unit": "°C/W"
     }
   },
-  "features": []
+  "thermal_summary": {
+    "theta_ja": {
+      "typ": 100,
+      "unit": "°C/W"
+    },
+    "theta_jc": {
+      "typ": 67,
+      "unit": "°C/W"
+    }
+  },
+  "register_summary": {},
+  "features": [],
+  "capability_summary": {},
+  "comparable_specs": {
+    "pin_count": 6,
+    "package_count": 1,
+    "vin_operating_min_v": 4.5,
+    "vin_operating_max_v": 36,
+    "vin_abs_max_v": 42,
+    "iout_max_a": 3.9,
+    "iq_typ_ua": 70,
+    "switching_frequency_hz": 2200000,
+    "reference_voltage_v": 0.6,
+    "temp_min_c": -40,
+    "temp_max_c": 125,
+    "tj_max_c": 150,
+    "theta_ja_c_per_w": 100
+  },
+  "has_timing_data": false,
+  "has_power_sequence": false,
+  "source_contract": {
+    "source": "data/sch_review_export",
+    "source_file": "TPP36208x.json",
+    "source_schema": "device-knowledge/2.0",
+    "source_type": "normal_ic",
+    "public_export_first": true
+  },
+  "selection_boundary": {
+    "scope": "facts_only_selection_view",
+    "consumer_role": "external_selection_or_comparison_tool",
+    "non_goals": [
+      "ranking",
+      "recommendation",
+      "pricing",
+      "inventory",
+      "lifecycle_policy",
+      "project_specific_weighting"
+    ]
+  },
+  "extraction_date": "2026-05-19",
+  "source_file": "TPP36208x.json"
 }
